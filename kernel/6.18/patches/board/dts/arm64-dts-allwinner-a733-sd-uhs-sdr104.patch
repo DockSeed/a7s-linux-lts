@@ -58,10 +58,10 @@ signalling.
 Assisted-by: Claude
 ---
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-index 75b4da2dd..a9b29f371 100644
+index 6bcddab89..ba53554ff 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -561,6 +561,17 @@ mmc0_pins: mmc0-pins {
+@@ -564,6 +564,17 @@ mmc0_pins: mmc0-pins {
  				       "PF3", "PF4", "PF5";
  				allwinner,pinmux = <2>;
  				function = "mmc0";
@@ -79,10 +79,10 @@ index 75b4da2dd..a9b29f371 100644
  			};
  
  			/*
-@@ -777,15 +788,32 @@ mmc0: mmc@4020000 {
+@@ -790,15 +801,32 @@ mmc0: mmc@4020000 {
  			resets = <&ccu RST_BUS_SMHC0>;
  			reset-names = "ahb";
- 			interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH 0>;
 -			pinctrl-names = "default";
 +			/*
 +			 * The mmc core selects the "sdmmc-1v8" state (`mmc-sunxi-pad-io-voltage-switch-without-vqmmc` looks it up by

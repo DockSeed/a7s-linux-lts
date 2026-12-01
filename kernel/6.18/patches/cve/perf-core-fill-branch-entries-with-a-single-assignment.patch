@@ -200,7 +200,7 @@ diff --git a/drivers/perf/arm_brbe.c b/drivers/perf/arm_brbe.c
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -1459,23 +1459,6 @@ static inline u32 perf_sample_data_size(struct perf_sample_data *data,
+@@ -1461,23 +1461,6 @@ static inline u32 perf_sample_data_size(struct perf_sample_data *data,
  	return size;
  }
  

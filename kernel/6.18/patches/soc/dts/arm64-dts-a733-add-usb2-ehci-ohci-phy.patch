@@ -37,7 +37,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1014,5 +1014,101 @@
+@@ -1027,5 +1027,101 @@
  			#size-cells = <0>;
  			status = "okay";
  		};
@@ -62,7 +62,7 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-musb",
 +				     "allwinner,sun8i-a33-musb";
 +			reg = <0x0 0x04100000 0x0 0x0400>;
-+			interrupts = <GIC_SPI 156 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 156 IRQ_TYPE_LEVEL_HIGH 0>;
 +			interrupt-names = "mc";
 +			clocks = <&ccu CLK_BUS_OTG>;
 +			resets = <&ccu RST_BUS_OTG>;
@@ -92,7 +92,7 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-ehci",
 +				     "generic-ehci";
 +			reg = <0x0 0x04101000 0x0 0x0100>;
-+			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_OHCI0>, <&ccu CLK_BUS_EHCI0>,
 +				 <&ccu CLK_USB_OHCI0>;
 +			resets = <&ccu RST_BUS_OHCI0>, <&ccu RST_BUS_EHCI0>;
@@ -105,7 +105,7 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-ohci",
 +				     "generic-ohci";
 +			reg = <0x0 0x04101400 0x0 0x0100>;
-+			interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_OHCI0>, <&ccu CLK_USB_OHCI0>;
 +			resets = <&ccu RST_BUS_OHCI0>;
 +			phys = <&usbphy 0>;
@@ -117,7 +117,7 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-ehci",
 +				     "generic-ehci";
 +			reg = <0x0 0x04200000 0x0 0x0100>;
-+			interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_OHCI1>, <&ccu CLK_BUS_EHCI1>,
 +				 <&ccu CLK_USB_OHCI1>;
 +			resets = <&ccu RST_BUS_OHCI1>, <&ccu RST_BUS_EHCI1>;
@@ -130,7 +130,7 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-ohci",
 +				     "generic-ohci";
 +			reg = <0x0 0x04200400 0x0 0x0100>;
-+			interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_OHCI1>, <&ccu CLK_USB_OHCI1>;
 +			resets = <&ccu RST_BUS_OHCI1>;
 +			phys = <&usbphy 1>;

@@ -74,7 +74,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -586,6 +586,32 @@ scp@48100000 {
+@@ -589,6 +589,32 @@ scp@48100000 {
  		};
  	};
  
@@ -107,7 +107,7 @@ Assisted-by: Claude
  	soc {
  		compatible = "simple-bus";
  		#address-cells = <2>;
-@@ -1438,16 +1464,9 @@ mixer0: mixer@5100000 {
+@@ -1451,16 +1477,9 @@ mixer0: mixer@5100000 {
  			 * nibble 0x5). The graph says which TCON; the driver
  			 * writes the nibble.
  			 *
@@ -127,7 +127,7 @@ Assisted-by: Claude
  			 */
  			ports {
  				#address-cells = <1>;
-@@ -1520,22 +1539,24 @@ tcon_tv1: lcd-controller@5731000 {
+@@ -1533,22 +1552,24 @@ tcon_tv1: lcd-controller@5731000 {
  			status = "okay";
  
  			/*
@@ -166,7 +166,7 @@ Assisted-by: Claude
  			 */
  			ports {
  				#address-cells = <1>;
-@@ -1548,6 +1569,14 @@ tcon_tv1_in_mixer0: endpoint {
+@@ -1561,6 +1582,14 @@ tcon_tv1_in_mixer0: endpoint {
  						remote-endpoint = <&mixer0_out_tcon_tv1>;
  					};
  				};
@@ -181,7 +181,7 @@ Assisted-by: Claude
  			};
  		};
  
-@@ -1627,6 +1656,38 @@ edp0: displayport@5740000 {
+@@ -1640,6 +1669,38 @@ edp0: displayport@5740000 {
  			phys = <&aux_hpd>, <&combophy0>;
  			phy-names = "aux-phy", "dp";
  			status = "okay";

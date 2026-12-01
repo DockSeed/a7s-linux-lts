@@ -226,7 +226,7 @@ index a14c98e..0685d27 100644
  	/*
  	 * Bound the case the UM leaves open: a command whose done bit never
  	 * arrives because the controller is holding it for the busy. The busy
-@@ -3220,6 +3345,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -3225,6 +3350,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	spin_lock_init(&host->lock);
  	INIT_DELAYED_WORK(&host->busy_work, sunxi_mmc_busy_work);
  	INIT_DELAYED_WORK(&host->done_work, sunxi_mmc_done_work);
@@ -234,7 +234,7 @@ index a14c98e..0685d27 100644
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -3430,6 +3556,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+@@ -3442,6 +3568,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
  	mmc_remove_host(mmc);
  	cancel_delayed_work_sync(&host->busy_work);
  	cancel_delayed_work_sync(&host->done_work);

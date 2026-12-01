@@ -19,7 +19,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -2481,6 +2481,34 @@ pwm1: pwm@2528000 {
+@@ -2494,6 +2494,34 @@ pwm1: pwm@2528000 {
  			status = "disabled";
  		};
  
@@ -42,7 +42,7 @@ Assisted-by: Claude
 +		dma: dma-controller@4601000 {
 +			compatible = "allwinner,sun60i-a733-dma";
 +			reg = <0x0 0x04601000 0x0 0x2000>;
-+			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_DMA0>, <&ccu CLK_MBUS_DMA0>;
 +			clock-names = "bus", "mbus";
 +			resets = <&ccu RST_BUS_DMA0>;

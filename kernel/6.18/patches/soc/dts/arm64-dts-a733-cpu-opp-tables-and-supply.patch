@@ -492,7 +492,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1657,6 +1657,69 @@ pmic@36 {
+@@ -1670,6 +1670,69 @@ pmic@36 {
  				#interrupt-cells = <1>;
  
  				regulators {
@@ -562,7 +562,7 @@ Assisted-by: Claude
  					/*
  					 * SWOUT1 = reg 0x11 BIT(3) = Maxio PHY
  					 * 3v3 (board net VCC33-LCD). SWOUT2 =
-@@ -1836,3 +1899,387 @@ cpupll_ccu: clock-controller@8870000 {
+@@ -1849,3 +1912,387 @@ cpupll_ccu: clock-controller@8870000 {
  		};
  	};
  };

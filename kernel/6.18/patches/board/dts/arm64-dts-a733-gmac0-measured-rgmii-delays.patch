@@ -47,7 +47,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1392,6 +1392,22 @@
+@@ -1405,6 +1405,22 @@
  			pinctrl-names = "default";
  			pinctrl-0 = <&rgmii0_pins>;
  			phy-mode = "rgmii-id";

@@ -25,8 +25,6 @@ BL31 built from source, `reboot -f` reached `BOOT0 is starting!` with
 U-Boot's watchdog not started either (`WDT: Not starting watchdog@2050000`).
 The node therefore sets no `priority`: nothing has to outrank PSCI. What
 this patch adds is the node and its compatible.
-reads `priority` (checked: it appears in no other patch). What stays is
-the node and its compatible.
 
 Where each value comes from
 
@@ -49,12 +47,27 @@ Two different claims follow, and they are worth keeping apart:
      documented defaults at two distinct offsets.
   2. The block is live, not a hole. The one register that differs
      between the boards is WDT_MODE: the first 6 GiB board reads 0xb1 = bit0 (enable) +
-     bits[7:4] = 0xb (512k cycles = 16 s), i.e. what a watchdog
+     bits[7:4] = 0xb (512k cycles, nominal 16 s), i.e. what a watchdog
      userspace on the first 6 GiB board's BSP kernel would arm. Reads only -- nothing was
      written to this block on any board.
 
-Corollary for the clocks: WDT_CFG bit[8] = 0 on both boards, so the
-selected source is RTC_32K, the "losc" input.
+Corollary for the clocks: WDT_CFG bit[8] = 0 on both boards. UM 8.3.6.5
+calls that RTC_32K (1 = DCXO/750); its own example in 8.3.4.3 writes
+bit 8 = 0 and calls it DCXO/750. Silicon matches neither.
+Measured 2026-11-29 on a 6 GiB board (6.18.65-r2, LOSC on the crystal),
+WDT0 in interrupt-only mode (WDT_CFG[1:0] = 10), time from restart to IRQ
+pending, with the UM's "128k"/"512k" cycles taken as 128000/512000:
+
+  bit 8   128000 cycles     512000 cycles   rate
+  0       4.095-4.097 s     16.376 s        ~31.25 kHz
+  1       3.908-3.911 s     15.631 s        ~32.76 kHz (the 32.768 kHz crystal)
+
+So the 32k source is at bit 8 = 1, not 0. Bit 8 = 0, the reset default,
+counts at ~31.25 kHz: not DCXO/750 (34.67 kHz), and which clock it is (the
+16 MHz RC divided to 31250 Hz, or a divided 24/26 MHz) is not separated.
+On WDT0 at bit 8 = 0 the nominal "16 s" of interval 0xb is 16.38 s. A
+report on lore for an Orange Pi Zero 3W (2026-11-29) gives the same two
+rates.
 
 Reset scope -- relevant for /dev/watchdog
 
@@ -82,13 +95,14 @@ The clock reference
 The node uses `clocks = <&osc24M>, <&osc32k>`. `arm64-dts-a733-model-the-26mhz-dcxo`
 renames that node to `sys24M-clk` and keeps **both**
 labels on it (`sys24M: osc24M: sys24M-clk`), so `&osc24M` and `&sys24M`
-resolve to the same clock. Neither label is the
-physically correct source: UM 8.3.3 lists CLK_32K and the DCXO divided by
-750 (26 MHz / 750) as the WDT sources, so the high-frequency
-input is the **26 MHz DCXO**, not the 24 MHz SYS_CLK24M either label
-names. `sunxi_wdt` never calls `clk_get()`, so no rate is consumed, and the
-source actually selected on silicon is the losc one, which the node
-describes correctly. `arm64-dts-a733-feed-the-watchdog-hosc-from-the-dcxo`
+resolve to the same clock. By the UM neither label is the source:
+UM 8.3.3 lists CLK_32K and the DCXO divided by 750 (26 MHz / 750) as the
+WDT sources, so the UM's high-frequency input is the 26 MHz DCXO, not the
+24 MHz SYS_CLK24M either label names. Silicon does not confirm this: the
+source selected there (bit 8 = 0, ~31.25 kHz, see above) is neither UM
+source. `sunxi_wdt` never calls `clk_get()`, so no rate is consumed; the
+node describes the two inputs the UM lists.
+`arm64-dts-a733-feed-the-watchdog-hosc-from-the-dcxo`
 re-points "hosc" at the RTC-CCU's DCXO.
 
 Binding
@@ -146,7 +160,7 @@ Assisted-by: Claude
      minItems: 1
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -543,12 +543,47 @@
+@@ -546,12 +546,47 @@
  			 */
  			cpu_speed_grade: cpu-speed-grade@4c {
  				reg = <0x4c 4>;
@@ -167,30 +181,30 @@ Assisted-by: Claude
 +		 *        138 - 32 = 106.
 +		 *        Deliberately NOT the A523's SPI 63: the two SoCs share
 +		 *        the register layout, not the interrupt map.
-+		 * clocks UM 8.3.3: the WDT's two selectable sources are RTC_32K
-+		 *        and DCXO/750, picked by WDT_CFG_REG bit[8]. "losc" is
-+		 *        therefore exactly right, and it is the selected one on
-+		 *        silicon (WDT_CFG bit8 = 0 on both 6 GiB boards, 2026-07-22).
-+		 *        "hosc" is the closest approximation the DT can express
-+		 *        today: the real high-frequency source is the 26 MHz
-+		 *        DCXO, not the 24 MHz SYS_CLK24M this node names, and
-+		 *        no DCXO clock provider exists on this branch. The
-+		 *        driver reads neither rate (sunxi_wdt never calls
-+		 *        clk_get), so nothing computes on it -- but re-point
-+		 *        "hosc" at the RTC-CCU's DCXO once that lands.
++		 * clocks UM 8.3.3/8.3.6.5: two sources picked by WDT_CFG_REG
++		 *        bit[8], 0 = RTC_32K, 1 = DCXO/750. Silicon (2026-11-29):
++		 *        bit8 = 1 counts at ~32.76 kHz (the 32k source), bit8 = 0
++		 *        (reset default, read on both 6 GiB boards 2026-07-22) at
++		 *        ~31.25 kHz from a source not identified, not DCXO/750.
++		 *        "losc" is the 32k input; "hosc" is the closest approximation
++		 *        the DT can express today: the UM names the 26 MHz DCXO, not
++		 *        the 24 MHz SYS_CLK24M this node names, and no DCXO provider
++		 *        exists on this branch. The driver reads neither rate
++		 *        (sunxi_wdt never calls clk_get), so nothing computes on it
++		 *        -- but re-point "hosc" at the RTC-CCU's DCXO once that lands.
 +		 */
 +		wdt: watchdog@2050000 {
 +			compatible = "allwinner,sun60i-a733-wdt",
 +				     "allwinner,sun55i-a523-wdt";
 +			reg = <0x0 0x02050000 0x0 0x20>;
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&osc24M>, <&osc32k>;
 +			clock-names = "hosc", "losc";
 +		};
 +
  		gic: interrupt-controller@3400000 {
  			compatible = "arm,gic-v3";
- 			#interrupt-cells = <3>;
+ 			#interrupt-cells = <4>;
  			interrupt-controller;
  			reg = <0x0 0x03400000 0x0 0x10000>,	/* GIC Dist */
  			      <0x0 0x03460000 0x0 0x100000>;	/* GIC Redist */

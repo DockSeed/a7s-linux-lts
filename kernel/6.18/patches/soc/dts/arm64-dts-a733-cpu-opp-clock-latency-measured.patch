@@ -41,7 +41,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -3354,6 +3354,13 @@ cluster0_opp: opp-table-cluster0 {
+@@ -3367,6 +3367,13 @@ cluster0_opp: opp-table-cluster0 {
  		nvmem-cells = <&cpu_speed_grade>;
  		opp-shared;
  
@@ -55,7 +55,7 @@ Assisted-by: Claude
  		/*
  		 * Two points below the vendor's floor. The vendor's lowest is
  		 * 416 MHz; these are ours, and they exist because the whole
-@@ -3378,6 +3385,7 @@ cluster0_opp: opp-table-cluster0 {
+@@ -3391,6 +3398,7 @@ cluster0_opp: opp-table-cluster0 {
  		 */
  		opp-247000000 {
  			opp-hz = /bits/ 64 <247000000>;
@@ -63,7 +63,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3386,6 +3394,7 @@ opp-247000000 {
+@@ -3399,6 +3407,7 @@ opp-247000000 {
  
  		opp-494000000 {
  			opp-hz = /bits/ 64 <494000000>;
@@ -71,7 +71,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3394,6 +3403,7 @@ opp-494000000 {
+@@ -3407,6 +3416,7 @@ opp-494000000 {
  
  		opp-416000000 {
  			opp-hz = /bits/ 64 <416000000>;
@@ -79,7 +79,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3402,6 +3412,7 @@ opp-416000000 {
+@@ -3415,6 +3425,7 @@ opp-416000000 {
  
  		opp-780000000 {
  			opp-hz = /bits/ 64 <780000000>;
@@ -87,7 +87,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3410,6 +3421,7 @@ opp-780000000 {
+@@ -3423,6 +3434,7 @@ opp-780000000 {
  
  		opp-1014000000 {
  			opp-hz = /bits/ 64 <1014000000>;
@@ -95,7 +95,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3418,6 +3430,7 @@ opp-1014000000 {
+@@ -3431,6 +3443,7 @@ opp-1014000000 {
  
  		opp-1196000000 {
  			opp-hz = /bits/ 64 <1196000000>;
@@ -103,7 +103,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <850000 850000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3426,6 +3439,7 @@ opp-1196000000 {
+@@ -3439,6 +3452,7 @@ opp-1196000000 {
  
  		opp-1404000000 {
  			opp-hz = /bits/ 64 <1404000000>;
@@ -111,7 +111,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <950000 950000 1050000>;
  			opp-microvolt-speed4 = <840000 840000 1050000>;
-@@ -3434,6 +3448,7 @@ opp-1404000000 {
+@@ -3447,6 +3461,7 @@ opp-1404000000 {
  
  		opp-1508000000 {
  			opp-hz = /bits/ 64 <1508000000>;
@@ -119,7 +119,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1000000 1000000 1050000>;
  			opp-microvolt-speed4 = <880000 880000 1050000>;
-@@ -3442,6 +3457,7 @@ opp-1508000000 {
+@@ -3455,6 +3470,7 @@ opp-1508000000 {
  
  		opp-1612000000 {
  			opp-hz = /bits/ 64 <1612000000>;
@@ -127,7 +127,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1050000 1050000 1050000>;
  			opp-microvolt-speed4 = <920000 920000 1050000>;
-@@ -3450,6 +3466,7 @@ opp-1612000000 {
+@@ -3463,6 +3479,7 @@ opp-1612000000 {
  
  		opp-1716000000 {
  			opp-hz = /bits/ 64 <1716000000>;
@@ -135,7 +135,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1050000 1050000 1050000>;
  			opp-microvolt-speed4 = <960000 960000 1050000>;
-@@ -3458,6 +3475,7 @@ opp-1716000000 {
+@@ -3471,6 +3488,7 @@ opp-1716000000 {
  
  		opp-1794000000 {
  			opp-hz = /bits/ 64 <1794000000>;
@@ -143,7 +143,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1050000 1050000 1050000>;
  			opp-microvolt-speed4 = <1000000 1000000 1050000>;
-@@ -3526,6 +3544,7 @@ cluster1_opp: opp-table-cluster1 {
+@@ -3539,6 +3557,7 @@ cluster1_opp: opp-table-cluster1 {
  		 */
  		opp-247000000 {
  			opp-hz = /bits/ 64 <247000000>;
@@ -151,7 +151,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3534,6 +3553,7 @@ opp-247000000 {
+@@ -3547,6 +3566,7 @@ opp-247000000 {
  
  		opp-494000000 {
  			opp-hz = /bits/ 64 <494000000>;
@@ -159,7 +159,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3542,6 +3562,7 @@ opp-494000000 {
+@@ -3555,6 +3575,7 @@ opp-494000000 {
  
  		opp-416000000 {
  			opp-hz = /bits/ 64 <416000000>;
@@ -167,7 +167,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3550,6 +3571,7 @@ opp-416000000 {
+@@ -3563,6 +3584,7 @@ opp-416000000 {
  
  		opp-780000000 {
  			opp-hz = /bits/ 64 <780000000>;
@@ -175,7 +175,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3558,6 +3580,7 @@ opp-780000000 {
+@@ -3571,6 +3593,7 @@ opp-780000000 {
  
  		opp-1014000000 {
  			opp-hz = /bits/ 64 <1014000000>;
@@ -183,7 +183,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3566,6 +3589,7 @@ opp-1014000000 {
+@@ -3579,6 +3602,7 @@ opp-1014000000 {
  
  		opp-1196000000 {
  			opp-hz = /bits/ 64 <1196000000>;
@@ -191,7 +191,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <800000 800000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3574,6 +3598,7 @@ opp-1196000000 {
+@@ -3587,6 +3611,7 @@ opp-1196000000 {
  
  		opp-1404000000 {
  			opp-hz = /bits/ 64 <1404000000>;
@@ -199,7 +199,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <850000 850000 1050000>;
  			opp-microvolt-speed4 = <800000 800000 1050000>;
-@@ -3582,6 +3607,7 @@ opp-1404000000 {
+@@ -3595,6 +3620,7 @@ opp-1404000000 {
  
  		opp-1508000000 {
  			opp-hz = /bits/ 64 <1508000000>;
@@ -207,7 +207,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <900000 900000 1050000>;
  			opp-microvolt-speed4 = <820000 820000 1050000>;
-@@ -3590,6 +3616,7 @@ opp-1508000000 {
+@@ -3603,6 +3629,7 @@ opp-1508000000 {
  
  		opp-1612000000 {
  			opp-hz = /bits/ 64 <1612000000>;
@@ -215,7 +215,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <950000 950000 1050000>;
  			opp-microvolt-speed4 = <840000 840000 1050000>;
-@@ -3598,6 +3625,7 @@ opp-1612000000 {
+@@ -3611,6 +3638,7 @@ opp-1612000000 {
  
  		opp-1716000000 {
  			opp-hz = /bits/ 64 <1716000000>;
@@ -223,7 +223,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1000000 1000000 1050000>;
  			opp-microvolt-speed4 = <870000 870000 1050000>;
-@@ -3606,6 +3634,7 @@ opp-1716000000 {
+@@ -3619,6 +3647,7 @@ opp-1716000000 {
  
  		opp-1794000000 {
  			opp-hz = /bits/ 64 <1794000000>;
@@ -231,7 +231,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1050000 1050000 1050000>;
  			opp-microvolt-speed4 = <920000 920000 1050000>;
-@@ -3614,6 +3643,7 @@ opp-1794000000 {
+@@ -3627,6 +3656,7 @@ opp-1794000000 {
  
  		opp-1898000000 {
  			opp-hz = /bits/ 64 <1898000000>;
@@ -239,7 +239,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1050000 1050000 1050000>;
  			opp-microvolt-speed4 = <970000 970000 1050000>;
-@@ -3622,6 +3652,7 @@ opp-1898000000 {
+@@ -3635,6 +3665,7 @@ opp-1898000000 {
  
  		opp-1950000000 {
  			opp-hz = /bits/ 64 <1950000000>;
@@ -247,7 +247,7 @@ Assisted-by: Claude
  			opp-supported-hw = <0x31>;
  			opp-microvolt = <1050000 1050000 1050000>;
  			opp-microvolt-speed4 = <1000000 1000000 1050000>;
-@@ -3630,6 +3661,7 @@ opp-1950000000 {
+@@ -3643,6 +3674,7 @@ opp-1950000000 {
  
  		opp-2002000000 {
  			opp-hz = /bits/ 64 <2002000000>;

@@ -137,7 +137,7 @@ Assisted-by: Claude
  /* Global Debug LSP MUX Select */
  #define DWC3_GDBGLSPMUX_ENDBC		BIT(15)	/* Host only */
  #define DWC3_GDBGLSPMUX_HOSTSELECT(n)	((n) & 0x3fff)
-@@ -1196,6 +1201,8 @@
+@@ -1197,6 +1202,8 @@
   * @num_ep_resized: carries the current number endpoints which have had its tx
   *		    fifo resized.
   * @debug_root: root debugfs directory for this device to put its files in.
@@ -146,7 +146,7 @@ Assisted-by: Claude
   * @gsbuscfg0_reqinfo: store GSBUSCFG0.DATRDREQINFO, DESRDREQINFO,
   *		       DATWRREQINFO, and DESWRREQINFO value passed from
   *		       glue driver.
-@@ -1447,6 +1454,7 @@
+@@ -1448,6 +1455,7 @@
  	int			num_ep_resized;
  	struct dentry		*debug_root;
  	u32			gsbuscfg0_reqinfo;
@@ -207,7 +207,7 @@ Assisted-by: Claude
        When set, run the SOF/ITP counter based on ref_clk.
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1222,6 +1222,17 @@
+@@ -1235,6 +1235,17 @@
  			 * stack, which sets it (0x06A0D024 = 0x408b8080).
  			 */
  			snps,inv-sync-hdr-quirk;

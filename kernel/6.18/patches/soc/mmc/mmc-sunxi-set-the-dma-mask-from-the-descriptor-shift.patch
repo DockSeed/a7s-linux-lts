@@ -45,7 +45,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1765,6 +1765,33 @@
+@@ -1770,6 +1770,33 @@
  	if (ret)
  		return ret;
  
@@ -78,4 +78,4 @@ Assisted-by: Claude
 +
  	host->sg_cpu = dma_alloc_coherent(&pdev->dev, PAGE_SIZE,
  					  &host->sg_dma, GFP_KERNEL);
- 	if (!host->sg_cpu)
+ 	if (!host->sg_cpu) {

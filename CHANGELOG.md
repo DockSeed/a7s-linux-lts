@@ -13,6 +13,78 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
+## [Unreleased]
+
+### Changed
+
+- Linux 6.18.66 (longterm) as the base, up from 6.18.65, with the fixes of that
+  stable release
+  ([ChangeLog-6.18.66](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.66)).
+- Three CVE fixes dropped, because 6.18.66 carries them (each found in its
+  ChangeLog by the upstream commit):
+  `net-bridge-vlan-fix-bugs-caused-by-switchdev-deletion-errors` (2842ce397dd0),
+  `net-ipv6-keep-room-for-the-mac-header-in-dst-dev-overhead` (87cd6b717e40) and
+  `net-always-dissect-gso-packets-in-virtio-net-hdr-to-skb` (44378d02c5aa). The
+  last one does not apply in reverse: stable fitted it to tun.c and
+  virtio_net.c differently, the fix is the same commit.
+- Two patches regenerated against the new base. `mmc-sunxi-set-the-dma-mask-from-the-descriptor-shift`:
+  6.18.66 brings `mmc: sunxi: fix clock and runtime PM leaks on probe failure`
+  (upstream e35e360bd668), which puts error labels into `sunxi_mmc_probe()`;
+  only the context line after `dma_alloc_coherent()` changed. Our later exits
+  from probe already jump to `error_free_dma` and so now also reach the new
+  `error_disable_mmc`. `cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-in-is-in-v2-mode`:
+  6.18.66 removed `make_partition_invalid()` from the context of the first
+  hunk; the changed lines are the same.
+- Seventeen more patches only had their hunks moved by stable, so only the line
+  numbers of those hunks are updated, not the patched code: our
+  `mmc-sunxi-add-a733-emmc-hs400`, `mmc-sunxi-a733-hs400-data-strobe-delay-value`,
+  `mmc-sunxi-a733-emmc-hardware-auto-cmd23`, `mmc-sunxi-a733-hardware-busy-wait`,
+  `mmc-sunxi-a733-emmc-host-software-queue`,
+  `arm64-dts-a733-emmc-declare-the-soldered-card`,
+  `mmc-sunxi-a-landed-knob-for-the-hs400-data-strobe-delay`,
+  `mmc-sunxi-stop-claiming-the-controller-cannot-do-enhanced-strobe`,
+  `mmc-sunxi-bound-a-data-request-whose-completion-never-arrives`,
+  `usb-dwc3-a733-set-lluctl-bit30-for-gen2`,
+  `usb-dwc3-a733-program-lcsr-tx-deemph-for-gen2`,
+  `net-stmmac-retry-a-failed-rx-refill-from-a-timer` and
+  `mmc-sunxi-a733-no-emmc-ddr52-on-the-sd-slot-by-default`; backport
+  `net-stmmac-move-msi-data-out-of-struct-stmmac_priv`; CVE fixes
+  `perf-core-fill-branch-entries-with-a-single-assignment`,
+  `bpf-reject-non-negative-offsets-in-stack-slot-obj-get-spi` and
+  `nvme-fix-command-effects-log-lifetime-for-multipath-heads`. The whole
+  series (287 patches) now applies at fuzz 0 without offsets, and the patched
+  tree is the same as before the update.
+- `make a7s_defconfig && make savedefconfig` gives the same `config` as on
+  6.18.65 (compared in the same environment); only the header comment names the
+  new version.
+
+### Fixed
+
+- PMU: the A55 and the A76 PMU claimed cpu0-7 each, because the GIC had no PPI
+  partitions, and sampling on the A55 PMU delivered no samples. The GIC takes four interrupt cells now
+  (`#interrupt-cells = <4>`, the fourth cell `0` for every GIC interrupt), has a
+  `ppi-partitions` node (partition 0 cpu0-cpu5, partition 1 cpu6 and cpu7), and
+  `pmu-a55` and `pmu-a76` name their partition in the fourth cell. Done in the
+  patches that introduce and use the GIC interrupts, not as a patch on top: the
+  device tree patches `arm64-dts-allwinner-add-A733-minimal-boot-dt` to
+  `arm64-dts-a733-gpu-voltage-by-speed-bin` that carry GIC interrupts, or whose
+  hunks moved, are regenerated (the fourth cell, hunk positions and
+  context; `arm64-dts-a733-heterogeneous-pmu` also has a new description and
+  the partitions).
+  Not hardware-proven: the check is `perf record` on an A55 event with
+  samples on cpu0-5.
+- Watchdog texts: four patches said WDT_CFG bit 8 = 0 selects RTC_32K, as UM
+  8.3.6.5 does. On silicon the 32k source is at bit 8 = 1; bit 8 = 0 (the reset
+  default) counts at ~31.25 kHz from a source not identified, neither of the
+  two the UM names (measured on WDT0). On WDT0 the
+  nominal 16 s interval is 16.38 s. Comments and patch text only: the device
+  tree is the same.
+
+## [6.18.66-T1] - 2026-12-01
+
+Test build of Linux 6.18.66 with the changes listed under Unreleased; not a
+release.
+
 ## [6.18.65-R2] - 2026-11-24
 
 The recipe of 6.18.65-R1 with corrected copyright and licence notices; the

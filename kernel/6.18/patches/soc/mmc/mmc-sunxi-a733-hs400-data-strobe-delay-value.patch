@@ -111,7 +111,7 @@ Assisted-by: Claude
  	{ .compatible = "allwinner,sun4i-a10-mmc", .data = &sun4i_a10_cfg },
  	{ .compatible = "allwinner,sun5i-a13-mmc", .data = &sun5i_a13_cfg },
  	{ .compatible = "allwinner,sun7i-a20-mmc", .data = &sun7i_a20_cfg },
-@@ -1748,12 +1772,14 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1755,12 +1779,14 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	 * hardware support on this controller and is never offered.
  	 */
  	if (!host->cfg->can_hs400)

@@ -58,7 +58,7 @@ Assisted-by: Claude
  	model = "Radxa Cubie A7S (A733 minimal M1)";
  	compatible = "radxa,cubie-a7s", "allwinner,sun60i-a733";
  	interrupt-parent = <&gic>;
-@@ -477,12 +478,28 @@
+@@ -480,12 +481,28 @@
  		#clock-cells = <0>;
  		compatible = "fixed-clock";
  		clock-frequency = <26000000>;
@@ -87,7 +87,7 @@ Assisted-by: Claude
  		reg = <0x0 0x40000000 0x0 0x40000000>;
  	};
  
-@@ -535,12 +552,27 @@
+@@ -538,12 +555,27 @@
  
  			uart0_pb_pins: uart0-pb-pins {
  				pins = "PB9", "PB10";
@@ -115,7 +115,7 @@ Assisted-by: Claude
  			compatible = "allwinner,sun60i-a733-ccu";
  			reg = <0x0 0x02002000 0x0 0x2000>;
  			clocks = <&osc24M>, <&osc32k>, <&iosc>,
-@@ -690,8 +722,55 @@
+@@ -703,8 +735,55 @@
  			clocks = <&ccu CLK_UART0>;
  			resets = <&ccu RST_BUS_UART0>;
  			pinctrl-names = "default";
@@ -131,7 +131,7 @@ Assisted-by: Claude
 +			clock-names = "ahb", "mmc";
 +			resets = <&ccu RST_BUS_SMHC0>;
 +			reset-names = "ahb";
-+			interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH 0>;
 +			pinctrl-names = "default";
 +			pinctrl-0 = <&mmc0_pins>;
 +			vmmc-supply = <&reg_vcc3v3>;
@@ -154,7 +154,7 @@ Assisted-by: Claude
 +			clock-names = "ahb", "mmc";
 +			resets = <&ccu RST_BUS_SMHC2>;
 +			reset-names = "ahb";
-+			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH 0>;
 +			pinctrl-names = "default";
 +			pinctrl-0 = <&mmc2_pins>;
 +			vmmc-supply = <&reg_vcc3v3>;

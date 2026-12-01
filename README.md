@@ -73,8 +73,8 @@ as a variant.
 
 ## Releases
 
-A release is named `v<kernel version>-R<n>` (`v6.18.65-R1`); a test build is
-`v<kernel version>-T<n>` (`v6.18.65-T1`). Both are built by GitHub Actions
+A release is named `v<kernel version>-R<n>` (`v6.18.66-R1`); a test build is
+`v<kernel version>-T<n>` (`v6.18.66-T1`). Both are built by GitHub Actions
 ([release.yml](.github/workflows/release.yml)) from the tagged commit with
 `./build.sh all`, `deb` and `package`, in the same pinned builder container, on a
 GitHub-hosted x86_64 runner. The text of a release is its section in
@@ -87,9 +87,9 @@ Releases follow Linux stable 6.18 when we get to it; there is no schedule and
 no guarantee that a given fix, security fixes included, is released, or how
 soon.
 
-The tag gives the kernel a revision: `v6.18.65-R1` builds the kernel release
-`6.18.65-r1` (`A7S_KERNEL_REVISION=r1`), `v6.18.65-T1` builds `6.18.65-t1`.
-Local builds without a revision are the same kernel, named `6.18.65`.
+The tag gives the kernel a revision: `v6.18.66-R1` builds the kernel release
+`6.18.66-r1` (`A7S_KERNEL_REVISION=r1`), `v6.18.66-T1` builds `6.18.66-t1`.
+Local builds without a revision are the same kernel, named `6.18.66`.
 
 Attached to a release:
 
@@ -108,7 +108,7 @@ Attached to a release:
 The driver's firmware is not part of the releases (the image recipe fetches it).
 The packages are named for the release, so a newer one installs beside an older
 one and the older kernel stays bootable. On a board, `sudo a7s-kernel-update` downloads and installs the newest release
-(or the one named, `v6.18.65-R1`), and the hook makes the new kernel the next
+(or the one named, `v6.18.66-R1`), and the hook makes the new kernel the next
 boot ([docs/kernel.md](docs/kernel.md), "Installing a kernel on the
 board"); without the hook, the packages write no boot entry. Versions: `R<n>`
 is `<kernel version>-<n>`, `T<n>` is `<kernel version>~t<n>-1` (in file names the `~` is a `.`), which sorts before the release of the same kernel
@@ -138,8 +138,10 @@ driver and its patches. The driver's firmware is not part of this recipe.
 ## Who wrote this
 
 One human and AI coding agents (Claude). The code was written by the agents:
-the patches, the build scripts and the documentation. Every patch of our own
-carries `Assisted-by: Claude`. The decisions were the human's:
+the patches, the build scripts and the documentation. Patches of our own
+carry no AI trailer, as in mainline, which removed `Assisted-by` on 2026-10-13;
+older ones still carry `Assisted-by: Claude`. The disclosure is this section
+and the pull request text. The decisions were the human's:
 
 - to follow the 6.18 LTS line and take stable releases as separate commits,
   rather than move to a newer kernel;

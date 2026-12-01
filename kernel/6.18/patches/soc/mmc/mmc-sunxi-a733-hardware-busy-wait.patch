@@ -814,7 +814,7 @@ Assisted-by: Claude
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
-@@ -1995,6 +2428,8 @@
+@@ -2000,6 +2433,8 @@
  	host->dev = &pdev->dev;
  	host->mmc = mmc;
  	spin_lock_init(&host->lock);
@@ -823,7 +823,7 @@ Assisted-by: Claude
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -2090,6 +2525,16 @@
+@@ -2097,6 +2532,16 @@
  	if (host->cfg->can_auto_cmd23)
  		mmc->caps |= MMC_CAP_CMD23;
  
@@ -840,7 +840,7 @@ Assisted-by: Claude
  	ret = mmc_of_parse(mmc);
  	if (ret)
  		goto error_free_dma;
-@@ -2148,6 +2593,8 @@
+@@ -2160,6 +2605,8 @@
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  
  	mmc_remove_host(mmc);

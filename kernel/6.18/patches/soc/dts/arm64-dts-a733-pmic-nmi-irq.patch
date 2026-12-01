@@ -44,7 +44,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1524,6 +1524,28 @@ r_ccu: clock-controller@7010000 {
+@@ -1537,6 +1537,28 @@ r_ccu: clock-controller@7010000 {
  			#reset-cells = <1>;
  		};
  
@@ -67,13 +67,13 @@ Assisted-by: Claude
 +			reg = <0x0 0x07010320 0x0 0xc>;
 +			interrupt-controller;
 +			#interrupt-cells = <2>;
-+			interrupts = <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH 0>;
 +		};
 +
  		r_pio: pinctrl@7025000 {
  			compatible = "allwinner,sun60i-a733-r-pinctrl",
  				     "allwinner,sun55i-a523-r-pinctrl";
-@@ -1578,6 +1600,21 @@ pmic@36 {
+@@ -1591,6 +1613,21 @@ pmic@36 {
  				compatible = "x-powers,axp318w";
  				reg = <0x36>;
  

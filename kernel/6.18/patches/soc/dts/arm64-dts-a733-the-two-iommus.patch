@@ -55,8 +55,8 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -941,6 +941,61 @@ gic: interrupt-controller@3400000 {
- 			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+@@ -954,6 +954,61 @@ ppi_partition1: interrupt-partition-1 {
+ 			};
  		};
  
 +		/*
@@ -91,7 +91,7 @@ Assisted-by: Claude
 +		iommu0: iommu@3900000 {
 +			compatible = "allwinner,sun60i-a733-iommu";
 +			reg = <0x0 0x03900000 0x0 0x10000>;
-+			interrupts = <GIC_SPI 170 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 170 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_IOMMU0_SYS_MCLK>,
 +				 <&ccu CLK_IOMMU0_SYS_PCLK>,
 +				 <&ccu CLK_IOMMU0_SYS_HCLK>,
@@ -104,7 +104,7 @@ Assisted-by: Claude
 +		iommu1: iommu@3910000 {
 +			compatible = "allwinner,sun60i-a733-iommu";
 +			reg = <0x0 0x03910000 0x0 0x10000>;
-+			interrupts = <GIC_SPI 171 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 171 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_IOMMU1_SYS_MCLK>,
 +				 <&ccu CLK_IOMMU1_SYS_PCLK>,
 +				 <&ccu CLK_IOMMU1_SYS_HCLK>,

@@ -134,7 +134,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1215,6 +1215,63 @@ ohci1: usb@4200400 {
+@@ -1228,6 +1228,63 @@ ohci1: usb@4200400 {
  		 * INTID 185 is PCIE0_MSI, so GIC_SPI numbers and INTIDs must
  		 * not be mixed.
  		 */
@@ -184,7 +184,7 @@ Assisted-by: Claude
 +			reg = <0x0 0x05731000 0x0 0x1000>,
 +			      <0x0 0x05510000 0x0 0x1000>;
 +			reg-names = "tcon", "vo1";
-+			interrupts = <GIC_SPI 58 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 58 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_TCON_TV1>, <&ccu CLK_EDP_TV>,
 +				 <&ccu CLK_BUS_DPSS_TOP1>;
 +			clock-names = "bus", "tcon-tv", "dpss";
@@ -198,7 +198,7 @@ Assisted-by: Claude
  		/*
  		 * The DisplayPort transmitter -- a Trilinear DP 1.4 core, identified
  		 * by its own CORE_ID register reading 0x000A0509, the value UM
-@@ -1226,11 +1283,25 @@ ohci1: usb@4200400 {
+@@ -1239,11 +1296,25 @@ ohci1: usb@4200400 {
  		 * no output port graph. Those arrive with the KMS work and extend
  		 * this node rather than replacing it.
  		 *
@@ -229,7 +229,7 @@ Assisted-by: Claude
  		 *
  		 * interrupts: INTID 94 "EDP" = GIC_SPI 62 (interrupt list of the
  		 * A733 user manual). The AUX driver polls AUX_STATUS and does not
-@@ -1267,7 +1338,9 @@ ohci1: usb@4200400 {
+@@ -1280,7 +1351,9 @@ ohci1: usb@4200400 {
  		 */
  		edp0: displayport@5740000 {
  			compatible = "allwinner,sun60i-a733-dp";
@@ -237,6 +237,6 @@ Assisted-by: Claude
 +			reg = <0x0 0x05740000 0x0 0x1000>,
 +			      <0x0 0x05760000 0x0 0x1000>;
 +			reg-names = "dp", "phy-pad";
- 			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH 0>;
  			clocks = <&ccu CLK_BUS_EDP>;
  			clock-names = "bus";

@@ -51,7 +51,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -671,6 +671,52 @@
+@@ -674,6 +674,52 @@ pio: pinctrl@2000000 {
  			interrupt-controller;
  			#interrupt-cells = <3>;
  
@@ -104,7 +104,7 @@ Assisted-by: Claude
  			uart0_pb_pins: uart0-pb-pins {
  				pins = "PB9", "PB10";
  				allwinner,pinmux = <2>;
-@@ -2295,13 +2341,10 @@
+@@ -2308,13 +2354,10 @@ gmac0_syscon: syscon@4508000 {
  		 * (root interrupt-parent). We use only PM5 as a GPIO output (VBUS
  		 * enable); the EINT domain is set up but unused.
  		 *
@@ -122,10 +122,11 @@ Assisted-by: Claude
  		 */
  		r_ccu: clock-controller@7010000 {
  			compatible = "allwinner,sun60i-a733-r-ccu";
-@@ -2378,6 +2421,15 @@
+@@ -2390,6 +2433,15 @@ r_pio: pinctrl@7025000 {
+ 			interrupt-controller;
  			#interrupt-cells = <3>;
  
- 			/*
++			/*
 +			 * Bank PM: the VCC-PM ball reaches VCC-PL, ALDO1, 3.3 V, through
 +			 * RA13 (0R); the net named VCC-PM on CLDO1 does not reach the
 +			 * SoC. The supply replaces the dummy regulator. The r-pinctrl
@@ -134,11 +135,10 @@ Assisted-by: Claude
 +			 */
 +			vcc-pm-supply = <&reg_aldo1>;
 +
-+			/*
+ 			/*
  			 * PMU I2C = S_TWI0 on PL0/PL1 (mux 2). Pin/mux from the
  			 * pin tables (PL0 = S-TWI0-SCK, PL1 = S-TWI0-SDA)
- 			 * and confirmed on the 6 GiB board. The pinctrl function name is
-@@ -2574,6 +2626,27 @@
+@@ -2587,6 +2639,27 @@ reg_dcdc5: dcdc5 {
  						regulator-always-on;
  					};
  

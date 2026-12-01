@@ -116,7 +116,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -887,9 +887,92 @@
+@@ -900,9 +900,92 @@
  			max-frequency = <200000000>;
  			non-removable;
  			cap-mmc-highspeed;
@@ -236,7 +236,7 @@ Assisted-by: Claude
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
-@@ -2601,6 +2612,19 @@
+@@ -2608,6 +2619,19 @@
  			goto error_free_dma;
  	}
  

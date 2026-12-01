@@ -76,7 +76,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -2638,6 +2638,84 @@ cpupll_ccu: clock-controller@8870000 {
+@@ -2651,6 +2651,84 @@ cpupll_ccu: clock-controller@8870000 {
  			clock-names = "dcxo";
  			#clock-cells = <1>;
  		};
@@ -148,7 +148,7 @@ Assisted-by: Claude
 +		gpu: gpu@1800000 {
 +			compatible = "img,img-bxm-4-64", "img,img-rogue";
 +			reg = <0x0 0x01800000 0x0 0x90000>;
-+			interrupts = <GIC_SPI 63 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 63 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_GPU0>, <&ccu CLK_MBUS_GPU0>,
 +				 <&ccu CLK_BUS_GPU0>;
 +			clock-names = "core", "mem", "sys";

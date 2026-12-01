@@ -428,7 +428,7 @@ Assisted-by: Claude
  			capacity-dmips-mhz = <1024>;
  			d-cache-size = <65536>;
  			d-cache-line-size = <64>;
-@@ -1771,5 +1799,40 @@ rtc_ccu: clock-controller@7090000 {
+@@ -1784,5 +1812,40 @@ rtc_ccu: clock-controller@7090000 {
  			clock-names = "r-ahb";
  			#clock-cells = <1>;
  		};

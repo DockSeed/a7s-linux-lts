@@ -518,7 +518,7 @@ diff --git a/drivers/cpufreq/sun50i-cpufreq-nvmem.c b/drivers/cpufreq/sun50i-cpu
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -515,6 +515,37 @@
+@@ -518,6 +518,37 @@
  			#reset-cells = <1>;
  		};
  
@@ -555,4 +555,4 @@ diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/a
 +
  		gic: interrupt-controller@3400000 {
  			compatible = "arm,gic-v3";
- 			#interrupt-cells = <3>;
+ 			#interrupt-cells = <4>;

@@ -60,7 +60,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -560,18 +560,60 @@
+@@ -563,18 +563,60 @@
  				pins = "PF0", "PF1", "PF2",
  				       "PF3", "PF4", "PF5";
  				allwinner,pinmux = <2>;
@@ -122,12 +122,12 @@ Assisted-by: Claude
  		ccu: clock-controller@2002000 {
  			compatible = "allwinner,sun60i-a733-ccu";
  			reg = <0x0 0x02002000 0x0 0x2000>;
-@@ -756,13 +798,14 @@
+@@ -769,13 +811,14 @@
  			clocks = <&ccu CLK_BUS_SMHC2>, <&ccu CLK_SMHC2>;
  			clock-names = "ahb", "mmc";
  			resets = <&ccu RST_BUS_SMHC2>;
  			reset-names = "ahb";
- 			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH 0>;
  			pinctrl-names = "default";
 -			pinctrl-0 = <&mmc2_pins>;
 +			pinctrl-0 = <&mmc2_pins>, <&mmc2_clk_pins>,

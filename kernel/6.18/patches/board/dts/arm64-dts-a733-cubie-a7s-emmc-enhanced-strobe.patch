@@ -72,7 +72,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -906,6 +906,43 @@
+@@ -919,6 +919,43 @@
  			mmc-hs400-1_8v;
  
  			/*

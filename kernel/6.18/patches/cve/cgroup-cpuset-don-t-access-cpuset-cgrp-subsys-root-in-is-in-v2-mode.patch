@@ -41,9 +41,9 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 +static bool		cpuset_v2_mode;
 +
  /*
-  * Callers should hold callback_lock to modify partition_root_state.
+  * Send notification event of whenever partition_root_state changes.
   */
-@@ -348,8 +354,7 @@ static inline bool cpuset_v2(void)
+@@ -339,8 +345,7 @@ static inline bool cpuset_v2(void)
   */
  static inline bool is_in_v2_mode(void)
  {
@@ -53,7 +53,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  }
  
  static inline bool cpuset_is_populated(struct cpuset *cs)
-@@ -3798,6 +3803,8 @@ static void cpuset_bind(struct cgroup_subsys_state *root_css)
+@@ -3903,6 +3908,8 @@ static void cpuset_bind(struct cgroup_subsys_state *root_css)
  	mutex_lock(&cpuset_mutex);
  	spin_lock_irq(&callback_lock);
  

@@ -36,14 +36,14 @@ match the single-IRQ mode.
 Assisted-by: Claude
 ---
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-index 3207420ad..a52ea2d52 100644
+index 4e983ef02..6e2c7c270 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1383,8 +1383,19 @@ gmac0: ethernet@4500000 {
+@@ -1396,8 +1396,19 @@ gmac0: ethernet@4500000 {
  			compatible = "allwinner,sun60iw2-gmac200",
  				     "snps,dwmac-5.30a";
  			reg = <0x0 0x04500000 0x0 0x8000>;
--			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH>;
+-			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH 0>;
 -			interrupt-names = "macirq";
 +			/*
 +			 * Three lines, A733 UM Table 12-1 (the interrupt
@@ -54,9 +54,9 @@ index 3207420ad..a52ea2d52 100644
 +			 * channel 0 only. With both named, dwmac-sun55i runs
 +			 * stmmac in multi-IRQ mode.
 +			 */
-+			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 173 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 173 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH 0>;
 +			interrupt-names = "macirq", "tx-queue-0", "rx-queue-0";
  			clocks = <&ccu CLK_BUS_GMAC0>, <&ccu CLK_MBUS_GMAC0>;
  			clock-names = "stmmaceth", "mbus";

@@ -161,7 +161,7 @@ Assisted-by: Claude
  };
  
  static const struct sunxi_mmc_clk_delay sunxi_mmc_clk_delays[] = {
-@@ -2940,12 +2986,25 @@
+@@ -2947,12 +2993,25 @@
  	/*
  	 * HS400 is only wired up on controllers that carry the data-strobe
  	 * delay path (cfg->can_hs400). Elsewhere, mask it out so a stray

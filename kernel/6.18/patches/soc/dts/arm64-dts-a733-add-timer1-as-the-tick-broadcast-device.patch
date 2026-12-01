@@ -115,7 +115,7 @@ Assisted-by: Claude
    reg:
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -551,6 +551,50 @@
+@@ -554,6 +554,50 @@
  		};
  
  		/*
@@ -157,8 +157,8 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-timer",
 +				     "allwinner,sun8i-a23-timer";
 +			reg = <0x0 0x02052000 0x0 0x50>;
-+			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&dcxo26M>;
 +		};
 +

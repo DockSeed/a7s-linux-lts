@@ -57,7 +57,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  	nvme_init_subnqn(subsys, ctrl, id);
  	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
  	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -3353,7 +3361,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
+@@ -3357,7 +3365,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
  static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
  				struct nvme_effects_log **log)
  {
@@ -66,7 +66,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  	int ret;
  
  	if (cel)
-@@ -3370,7 +3378,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
+@@ -3374,7 +3382,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
  		return ret;
  	}
  
@@ -75,7 +75,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  	if (xa_is_err(old)) {
  		kfree(cel);
  		return xa_err(old);
-@@ -3445,7 +3453,7 @@ static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
+@@ -3449,7 +3457,7 @@ static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
  	if (!effects)
  		return -ENOMEM;
  
@@ -84,7 +84,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  	if (xa_is_err(old)) {
  		kfree(effects);
  		return xa_err(old);
-@@ -3491,23 +3499,27 @@ static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
+@@ -3495,23 +3503,27 @@ static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
  {
  	int ret = 0;
  
@@ -116,7 +116,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  }
  
  static int nvme_check_ctrl_fabric_info(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
-@@ -5067,19 +5079,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
+@@ -5071,19 +5083,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
  }
  EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
  
@@ -136,7 +136,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  static void nvme_free_ctrl(struct device *dev)
  {
  	struct nvme_ctrl *ctrl =
-@@ -5092,7 +5091,6 @@ static void nvme_free_ctrl(struct device *dev)
+@@ -5096,7 +5095,6 @@ static void nvme_free_ctrl(struct device *dev)
  		blk_put_queue(ctrl->fabrics_q);
  	if (!subsys || ctrl->instance != subsys->instance)
  		ida_free(&nvme_instance_ida, ctrl->instance);
@@ -144,7 +144,7 @@ diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
  	nvme_mpath_uninit(ctrl);
  	cleanup_srcu_struct(&ctrl->srcu);
  	nvme_auth_stop(ctrl);
-@@ -5138,7 +5136,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
+@@ -5142,7 +5140,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
  
  	mutex_init(&ctrl->scan_lock);
  	INIT_LIST_HEAD(&ctrl->namespaces);

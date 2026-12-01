@@ -45,7 +45,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-@@ -1129,6 +1129,17 @@
+@@ -1132,6 +1132,17 @@
  			};
  
  			/*
@@ -63,7 +63,7 @@ Assisted-by: Claude
  			 * THS factory calibration, fuse offsets 0x44..0x4f =
  			 * ARM 0x03006244..0x0300624f: ft_temp and one raw
  			 * code per sensor, packed 12-bit (the unpacking is in
-@@ -3542,6 +3553,8 @@
+@@ -3555,6 +3566,8 @@
  			assigned-clock-rates = <0>, <1008000000>;
  			operating-points-v2 = <&gpu_opp_table>;
  			power-supply = <&reg_dcdc4>;
@@ -72,7 +72,7 @@ Assisted-by: Claude
  			#cooling-cells = <2>;
  			status = "okay";
  		};
-@@ -3550,13 +3563,9 @@
+@@ -3563,13 +3576,9 @@
  
  / {
  	/*
@@ -89,7 +89,7 @@ Assisted-by: Claude
  	 *
  	 * Every voltage lies in VDD-GPU's recommended range, 0.80-0.96 V (A733
  	 * datasheet V1.01, Table 5-2, PDF p. 94), the same window the board's
-@@ -3566,9 +3575,40 @@
+@@ -3579,9 +3588,40 @@
  	 * -- the vendor's driver lists the same PERI0 taps as its rate sources.
  	 * Rates from the mask divider are not used (ccu-sun60iw2.c, GPU block):
  	 * a masked rate needs the voltage of its source, not of its average.
@@ -133,7 +133,7 @@ Assisted-by: Claude
  	 */
  	gpu_opp_table: opp-table-gpu {
  		compatible = "operating-points-v2";
-@@ -3576,21 +3616,69 @@
+@@ -3589,21 +3629,69 @@
  		opp-400000000 {
  			opp-hz = /bits/ 64 <400000000>;
  			opp-microvolt = <800000>;

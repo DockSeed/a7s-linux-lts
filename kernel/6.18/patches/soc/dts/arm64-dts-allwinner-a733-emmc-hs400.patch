@@ -17,7 +17,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -750,7 +750,7 @@
+@@ -763,7 +763,7 @@
  		};
  
  		mmc2: mmc@4022000 {
@@ -26,7 +26,7 @@ Assisted-by: Claude
  				     "allwinner,sun20i-d1-mmc";
  			reg = <0x0 0x04022000 0x0 0x1000>;
  			clocks = <&ccu CLK_BUS_SMHC2>, <&ccu CLK_SMHC2>;
-@@ -767,6 +767,7 @@
+@@ -780,6 +780,7 @@
  			non-removable;
  			cap-mmc-highspeed;
  			mmc-hs200-1_8v;

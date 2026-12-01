@@ -75,7 +75,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -624,10 +624,23 @@ ramoops@60000000 {
+@@ -627,10 +627,23 @@ ramoops@60000000 {
  	 * two display outputs and could drive a second pipe,
  	 * but only disp0 -> TCON_TV1 -> DisplayPort has ever been on a board.
  	 * A second entry here would describe a pipeline nothing has proven.
@@ -99,7 +99,7 @@ Assisted-by: Claude
  		status = "okay";
  	};
  
-@@ -1495,22 +1508,22 @@ ohci1: usb@4200400 {
+@@ -1508,22 +1521,22 @@ ohci1: usb@4200400 {
  		 *                  driver does power-gate this domain it must then
  		 *                  treat the per-channel scaler coefficient SRAM as
  		 *                  uninitialised.
@@ -134,7 +134,7 @@ Assisted-by: Claude
  		 */
  		mixer0: mixer@5100000 {
  			compatible = "allwinner,sun60i-a733-de-mixer-0";
-@@ -1525,6 +1538,7 @@ mixer0: mixer@5100000 {
+@@ -1538,6 +1551,7 @@ mixer0: mixer@5100000 {
  			resets = <&ccu RST_BUS_DE0>;
  			assigned-clocks = <&ccu CLK_DE0>;
  			assigned-clock-parents = <&ccu CLK_DE_PLL3X>;

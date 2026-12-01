@@ -37,7 +37,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-@@ -3072,63 +3072,32 @@
+@@ -3085,63 +3085,32 @@
  
  					/*
  					 * DCDC4 = VDD-GPU, volt register 0x15, same
@@ -117,7 +117,7 @@ Assisted-by: Claude
  						regulator-max-microvolt = <960000>;
  						regulator-ramp-delay = <1280>;
  						regulator-always-on;
-@@ -3501,11 +3470,9 @@
+@@ -3514,11 +3483,9 @@
  		 *      read 5 = 0x8 and 6 = 0x8 while the vendor driver holds
  		 *      the GPU, against 4 (the NPU) = 0x0 with the NPU idle.
  		 *
@@ -132,7 +132,7 @@ Assisted-by: Claude
  		 *
  		 * Where the values come from:
  		 *
-@@ -3549,81 +3516,33 @@
+@@ -3562,81 +3529,33 @@
  			 */
  			power-domains = <&pck600 PD_GPU_TOP>;
  			/*
@@ -238,7 +238,7 @@ Assisted-by: Claude
  			status = "okay";
  		};
  	};
-@@ -3631,6 +3550,51 @@
+@@ -3644,6 +3563,51 @@
  
  / {
  	/*
@@ -290,7 +290,7 @@ Assisted-by: Claude
  	 * A55 cluster (cpu0..cpu5), supplied by DCDC5 = VDD-CPUL.
  	 *
  	 * Frequencies are 26 MHz * N with the N values read out of
-@@ -4453,13 +4417,12 @@
+@@ -4466,13 +4430,12 @@
   * C, and this tree gains it in `arm64-dts-a733-idle-injection-cooling`.
   * Until that lands, the 20 C between 90 and 110 has nothing in it.
   *
@@ -310,7 +310,7 @@ Assisted-by: Claude
   */
  &cpu0 {
  	#cooling-cells = <2>;
-@@ -4700,6 +4663,19 @@
+@@ -4713,6 +4676,19 @@
  					type = "critical";
  					hysteresis = <0>;
  				};

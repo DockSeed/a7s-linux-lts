@@ -56,7 +56,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -556,24 +556,74 @@
+@@ -559,24 +559,74 @@
  				function = "uart0";
  			};
  
@@ -133,7 +133,7 @@ Assisted-by: Claude
  			/*
  			 * eMMC splits into three groups because the three
  			 * signal classes need different pad settings. Values
-@@ -796,9 +846,9 @@
+@@ -809,9 +859,9 @@
  			 * 3.3 V with the default state. No variable vqmmc rail.
  			 */
  			pinctrl-names = "default", "sdmmc-3v3", "sdmmc-1v8";

@@ -36,7 +36,7 @@ Assisted-by: Claude
  #include <dt-bindings/gpio/gpio.h>
  #include <dt-bindings/reset/sun60i-a733-ccu.h>
  
-@@ -497,6 +498,22 @@
+@@ -500,6 +501,22 @@
  		regulator-always-on;
  	};
  
@@ -59,7 +59,7 @@ Assisted-by: Claude
  	memory@40000000 {
  		device_type = "memory";
  		/* Fallback 1 GiB; the bootloader fixes up the real size. */
-@@ -1110,5 +1127,59 @@
+@@ -1123,5 +1140,59 @@
  			phy-names = "usb";
  			status = "okay";
  		};
@@ -108,8 +108,8 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60i-a733-r-pinctrl",
 +				     "allwinner,sun55i-a523-r-pinctrl";
 +			reg = <0x0 0x07025000 0x0 0x800>;
-+			interrupts = <GIC_SPI 198 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 198 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&r_ccu CLK_R_APB0>, <&osc24M>, <&osc32k>;
 +			clock-names = "apb", "hosc", "losc";
 +			gpio-controller;

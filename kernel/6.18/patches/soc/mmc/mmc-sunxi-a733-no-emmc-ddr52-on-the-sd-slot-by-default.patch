@@ -60,7 +60,7 @@ index 0685d2715..7416bea0e 100644
  };
  
  static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
-@@ -3425,9 +3435,11 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -3432,9 +3442,11 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	 * use HS DDR mode for their eMMC chips.
  	 *
  	 * We still enable HS DDR modes for all the other controller

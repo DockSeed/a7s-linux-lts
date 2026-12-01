@@ -42,7 +42,7 @@ Assisted-by: Claude
  1 file changed, 31 insertions(+), 8 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-index dd668bc..a0d6c2d 100644
+index efc8dc8..0b8469a 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 @@ -91,7 +91,7 @@ cpu0: cpu@0 {

@@ -1,10 +1,10 @@
-# Kernel: Linux 6.18.65
+# Kernel: Linux 6.18.66
 
 `kernel/6.18/` is the kernel input of this recipe (the AIC8800 driver is in
 `out-of-tree/aic8800/`):
 
-- `series`: 290 patch paths, applied in this order to the pristine
-  `linux-6.18.65.tar.xz` from cdn.kernel.org (sha256 in `scripts/lib/kernel.sh`).
+- `series`: 287 patch paths, applied in this order to the pristine
+  `linux-6.18.66.tar.xz` from cdn.kernel.org (sha256 in `scripts/lib/kernel.sh`).
 - `patches/`: `backport/` (other people's patches, to drop once 6.18.y has
   them), `cve/` (fixes for CVEs that 6.18.y does not carry yet, see
   [CVE fixes](#cve-fixes)), `soc/<subsystem>/` (A733 support, any A733 board) and `board/dts/`
@@ -25,8 +25,15 @@ regenerated, not nudged (the device tree has many identical OPP blocks).
 3. Put it into `kernel/6.18/patches/…` and list it in `series` at the right place.
 4. Rebuild: `./build.sh`.
 
-Patches of ours carry `From: DockSeed <dockseed@proton.me>`, one
-`Assisted-by: Claude` and no `Signed-off-by`. Third-party patches keep their
+Patches of ours carry `From: DockSeed <dockseed@proton.me>` and no
+`Signed-off-by`. They carry no `Assisted-by` either: mainline removed that tag
+on 2026-10-13 (commit 1e035297ffdadf2184c3c773b8c098e372324aaf). AI use is
+disclosed in the README and in the pull request text, and in the cover letter
+or below `---` when a patch goes upstream
+(Documentation/process/generated-content.rst). Our older patches still carry
+`Assisted-by: Claude`; they are left as they are. An AI is never named in
+`Signed-off-by`, `Co-developed-by`, `Reviewed-by`, `Tested-by` or
+`Co-Authored-By`. Third-party patches keep their
 authorship and trailers and name their source (`[ Upstream commit <sha> ]` or
 `Link:`); if we changed one, it also says `[ adapted: … ]`. Code ported from
 Allwinner's BSP says so in its header.
@@ -39,9 +46,9 @@ The command is part of the package `a7s-kernel-hook`, which the images of
 a7s-build carry.
 
 1. `sudo a7s-kernel-update` installs the latest release (GitHub's "latest"
-   leaves out drafts and pre-releases); `sudo a7s-kernel-update v6.18.65-R1`
+   leaves out drafts and pre-releases); `sudo a7s-kernel-update v6.18.66-R1`
    installs that release; a published test build is named the same way
-   (`v6.18.65-T1`, a pre-release, with a note that it is one). It downloads the packages
+   (`v6.18.66-T1`, a pre-release, with a note that it is one). It downloads the packages
    of the release to a temporary directory below `/var/cache/a7s-kernel-update`,
    checks their sha256 against the release's `SHA256SUMS` (a mismatch removes
    the files and stops), installs them with `apt-get` and removes the directory.
@@ -292,9 +299,9 @@ one of these on makes its CVEs apply again. The state of the last audit,
 ## Checked
 
 Every build checks, against the pristine tree in the builder container, that
-all patches apply at fuzz 0 without offsets (290 for 6.18.65). That
+all patches apply at fuzz 0 without offsets (287 for 6.18.66). That
 `make a7s_defconfig && make savedefconfig` reproduces `config` (apart from its
-header comment) was checked by hand for 6.18.65 (CHANGELOG.md, 6.18.65-R1).
+header comment) was checked by hand for 6.18.66 (CHANGELOG.md, [Unreleased]).
 
 Last recorded for 6.18.59; not repeated since: `make dtbs` and `make W=1` over
 the display, PHY, PCIe, CCU, pin controller and USB/Bluetooth code touched by

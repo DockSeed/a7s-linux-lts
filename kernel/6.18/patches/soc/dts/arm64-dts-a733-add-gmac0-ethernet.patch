@@ -47,10 +47,7 @@ Assisted-by: Claude
 ---
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -708,12 +708,36 @@
- 				pins = "PC0";
- 				allwinner,pinmux = <3>;
- 				function = "mmc2";
+@@ -714,6 +714,30 @@ mmc2_ds_pins: mmc2-ds-pins {
  				drive-strength = <40>;
  				bias-pull-down;
  			};
@@ -81,13 +78,11 @@ Assisted-by: Claude
  		};
  
  		ccu: clock-controller@2002000 {
- 			compatible = "allwinner,sun60i-a733-ccu";
- 			reg = <0x0 0x02002000 0x0 0x2000>;
- 			clocks = <&osc24M>, <&osc32k>, <&iosc>,
-@@ -1331,6 +1355,106 @@
+@@ -1343,6 +1367,106 @@ u2phy: phy@6b00000 {
+ 			status = "okay";
  		};
  
- 		/*
++		/*
 +		 * GMAC0 (Ethernet) -- the A733's single Gigabit MAC, a Synopsys
 +		 * DWC_ether_qos v5.30 core (MAC_VERSION 0x2053, silicon-read),
 +		 * driving RJ45 J2 through an external Maxio MAE0621A RGMII PHY.
@@ -115,7 +110,7 @@ Assisted-by: Claude
 +			compatible = "allwinner,sun60iw2-gmac200",
 +				     "snps,dwmac-5.30a";
 +			reg = <0x0 0x04500000 0x0 0x8000>;
-+			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH 0>;
 +			interrupt-names = "macirq";
 +			clocks = <&ccu CLK_BUS_GMAC0>, <&ccu CLK_MBUS_GMAC0>;
 +			clock-names = "stmmaceth", "mbus";
@@ -187,7 +182,6 @@ Assisted-by: Claude
 +			reg = <0x0 0x04508000 0x0 0x1000>;
 +		};
 +
-+		/*
+ 		/*
  		 * AON / CPUS domain. The R-CCU (PRCM @0x07010000) provides the AON
  		 * bus clocks; the r_pio (S_GPIO @0x07025000) is the AON pin bank
- 		 * PL/PM. Base + geometry from the pin tables of the A733 user manual (PL @0x00/14 pins, PM @0x30/

@@ -70,7 +70,7 @@ Assisted-by: Claude
 
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -1215,6 +1215,55 @@ ohci1: usb@4200400 {
+@@ -1228,6 +1228,55 @@ ohci1: usb@4200400 {
  		 * INTID 185 is PCIE0_MSI, so GIC_SPI numbers and INTIDs must
  		 * not be mixed.
  		 */
@@ -114,7 +114,7 @@ Assisted-by: Claude
 +		edp0: displayport@5740000 {
 +			compatible = "allwinner,sun60i-a733-dp";
 +			reg = <0x0 0x05740000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
++			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH 0>;
 +			clocks = <&ccu CLK_BUS_EDP>;
 +			clock-names = "bus";
 +			resets = <&ccu RST_BUS_EDP>;

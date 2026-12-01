@@ -11,7 +11,7 @@ both as GPIO LEDs, the green one as the power LED that stays on.
 Assisted-by: Claude
 ---
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-index 497319cb3..50586e414 100644
+index a04f9e14d..179cb6507 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 @@ -22,6 +22,7 @@
@@ -22,7 +22,7 @@ index 497319cb3..50586e414 100644
  #include <dt-bindings/thermal/thermal.h>
  #include <dt-bindings/reset/sun60i-a733-ccu.h>
  #include <dt-bindings/reset/sun60i-a733-r-ccu.h>
-@@ -533,6 +534,23 @@
+@@ -536,6 +537,23 @@
  		clock-output-names = "ext_osc32k";
  	};
  

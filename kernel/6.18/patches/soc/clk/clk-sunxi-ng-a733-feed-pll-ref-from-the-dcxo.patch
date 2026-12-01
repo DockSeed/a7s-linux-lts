@@ -434,7 +434,7 @@ diff --git a/drivers/clk/sunxi-ng/ccu-sun60iw2.c b/drivers/clk/sunxi-ng/ccu-sun6
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts
-@@ -446,6 +446,40 @@
+@@ -449,6 +449,40 @@
  		clock-output-names = "iosc";
  	};
  
@@ -475,7 +475,7 @@ diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s-minimal.dts b/a
  	memory@40000000 {
  		device_type = "memory";
  		/* Fallback 1 GiB; the bootloader fixes up the real size. */
-@@ -509,8 +543,9 @@
+@@ -512,8 +546,9 @@
  		ccu: clock-controller@2002000 {
  			compatible = "allwinner,sun60i-a733-ccu";
  			reg = <0x0 0x02002000 0x0 0x2000>;
