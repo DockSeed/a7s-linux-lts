@@ -13,7 +13,11 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
-## [Unreleased]
+## [6.18.66-R1] - 2026-12-01
+
+The recipe of 6.18.65-R2 on Linux 6.18.66, with PPI partitions for the two
+PMU types and corrected watchdog texts.
+`sudo a7s-kernel-update` on a board with an earlier release installs this one.
 
 ### Changed
 
@@ -53,7 +57,8 @@ may be short).
   `bpf-reject-non-negative-offsets-in-stack-slot-obj-get-spi` and
   `nvme-fix-command-effects-log-lifetime-for-multipath-heads`. The whole
   series (287 patches) now applies at fuzz 0 without offsets, and the patched
-  tree is the same as before the update.
+  tree is the same as before the stable update (apart from the changes under
+  Fixed).
 - `make a7s_defconfig && make savedefconfig` gives the same `config` as on
   6.18.65 (compared in the same environment); only the header comment names the
   new version.
@@ -79,11 +84,6 @@ may be short).
   two the UM names (measured on WDT0). On WDT0 the
   nominal 16 s interval is 16.38 s. Comments and patch text only: the device
   tree is the same.
-
-## [6.18.66-T1] - 2026-12-01
-
-Test build of Linux 6.18.66 with the changes listed under Unreleased; not a
-release.
 
 ## [6.18.65-R2] - 2026-11-24
 
