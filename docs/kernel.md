@@ -1,10 +1,10 @@
-# Kernel: Linux 6.18.66
+# Kernel: Linux 6.18.67
 
 `kernel/6.18/` is the kernel input of this recipe (the AIC8800 driver is in
 `out-of-tree/aic8800/`):
 
-- `series`: 287 patch paths, applied in this order to the pristine
-  `linux-6.18.66.tar.xz` from cdn.kernel.org (sha256 in `scripts/lib/kernel.sh`).
+- `series`: 286 patch paths, applied in this order to the pristine
+  `linux-6.18.67.tar.xz` from cdn.kernel.org (sha256 in `scripts/lib/kernel.sh`).
 - `patches/`: `backport/` (other people's patches, to drop once 6.18.y has
   them), `cve/` (fixes for CVEs that 6.18.y does not carry yet, see
   [CVE fixes](#cve-fixes)), `soc/<subsystem>/` (A733 support, any A733 board) and `board/dts/`
@@ -46,9 +46,9 @@ The command is part of the package `a7s-kernel-hook`, which the images of
 a7s-build carry.
 
 1. `sudo a7s-kernel-update` installs the latest release (GitHub's "latest"
-   leaves out drafts and pre-releases); `sudo a7s-kernel-update v6.18.66-R1`
+   leaves out drafts and pre-releases); `sudo a7s-kernel-update v6.18.67-R1`
    installs that release; a published test build is named the same way
-   (`v6.18.66-T1`, a pre-release, with a note that it is one). It downloads the packages
+   (`v6.18.67-T1`, a pre-release, with a note that it is one). It downloads the packages
    of the release to a temporary directory below `/var/cache/a7s-kernel-update`,
    checks their sha256 against the release's `SHA256SUMS` (a mismatch removes
    the files and stops), installs them with `apt-get` and removes the directory.
@@ -299,9 +299,9 @@ one of these on makes its CVEs apply again. The state of the last audit,
 ## Checked
 
 Every build checks, against the pristine tree in the builder container, that
-all patches apply at fuzz 0 without offsets (287 for 6.18.66). That
+all patches apply at fuzz 0 without offsets (286 for 6.18.67). That
 `make a7s_defconfig && make savedefconfig` reproduces `config` (apart from its
-header comment) was checked by hand for 6.18.66 (CHANGELOG.md, [Unreleased]).
+header comment) was checked by hand for 6.18.67 (CHANGELOG.md, [6.18.67-R1]).
 
 Last recorded for 6.18.59; not repeated since: `make dtbs` and `make W=1` over
 the display, PHY, PCIe, CCU, pin controller and USB/Bluetooth code touched by

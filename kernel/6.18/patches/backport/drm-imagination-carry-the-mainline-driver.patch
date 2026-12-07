@@ -42,6 +42,16 @@ mainline 551c722f4080 plus these two commits, and the diff against 6.18.57 is
 2952 lines over 42 files. The kernel-side shims
 (`kernel-compat-shims-for-the-mainline-powervr-driver`) did not change.
 
+6.18.67 backported one more mainline commit that the carry already has:
+
+    2224d6642136 drm/imagination: Set scheduler timeout period higher than
+                 Firmware timeout
+
+It adds SCHED_TIMEOUT_PERIOD to pvr_queue.c and changes the scheduler timeout
+to use it. The carry no longer changes those two lines, so the diff against
+6.18.67 is 2937 lines over 42 files; the directory after the carry is the same
+as on 6.18.66.
+
 Why the whole driver and not a handful of fixes. The driver carries
 intermediate steps itself, in the tree this series started from:
 
@@ -73,7 +83,7 @@ carries risk.
 
 Scope. It is not shown to be better than what it replaces: both drivers pass
 every test available today, because the load hang has not been reproduced. It
-does not address that hang. The diff is 2952 lines over 42 files, to be
+does not address that hang. The diff is 2937 lines over 42 files, to be
 reviewed as an import and not as a change set.
 
 Status: applies at --fuzz=0 (whole series, the apply-patches build stage), and
@@ -2126,7 +2136,7 @@ index b853d09..c34252b 100644
  
  int pvr_power_domains_init(struct pvr_device *pvr_dev);
 diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/imagination/pvr_queue.c
-index 7497bca..24a8645 100644
+index 6f61695..24a8645 100644
 --- a/drivers/gpu/drm/imagination/pvr_queue.c
 +++ b/drivers/gpu/drm/imagination/pvr_queue.c
 @@ -3,6 +3,7 @@
@@ -2137,7 +2147,7 @@ index 7497bca..24a8645 100644
  
  #include "pvr_cccb.h"
  #include "pvr_context.h"
-@@ -10,11 +11,13 @@
+@@ -10,6 +11,7 @@
  #include "pvr_drv.h"
  #include "pvr_job.h"
  #include "pvr_queue.h"
@@ -2145,13 +2155,7 @@ index 7497bca..24a8645 100644
  #include "pvr_vm.h"
  
  #include "pvr_rogue_fwif_client.h"
- 
- #define MAX_DEADLINE_MS 30000
-+#define SCHED_TIMEOUT_PERIOD (2 * MAX_DEADLINE_MS)
- 
- #define CTX_COMPUTE_CCCB_SIZE_LOG2 15
- #define CTX_FRAG_CCCB_SIZE_LOG2 15
-@@ -35,9 +38,8 @@ static int get_xfer_ctx_state_size(struct pvr_device *pvr_dev)
+@@ -36,9 +38,8 @@ static int get_xfer_ctx_state_size(struct pvr_device *pvr_dev)
  			return err;
  	}
  
@@ -2163,7 +2167,7 @@ index 7497bca..24a8645 100644
  }
  
  static int get_frag_ctx_state_size(struct pvr_device *pvr_dev)
-@@ -65,9 +67,8 @@ static int get_frag_ctx_state_size(struct pvr_device *pvr_dev)
+@@ -66,9 +67,8 @@ static int get_frag_ctx_state_size(struct pvr_device *pvr_dev)
  			return err;
  	}
  
@@ -2175,7 +2179,7 @@ index 7497bca..24a8645 100644
  }
  
  static int get_ctx_state_size(struct pvr_device *pvr_dev, enum drm_pvr_job_type type)
-@@ -177,11 +178,36 @@ static const struct dma_fence_ops pvr_queue_job_fence_ops = {
+@@ -178,11 +178,36 @@ static const struct dma_fence_ops pvr_queue_job_fence_ops = {
  	.release = pvr_queue_fence_release,
  };
  
@@ -2212,7 +2216,7 @@ index 7497bca..24a8645 100644
   * Return:
   *  * A non-NULL pvr_queue_fence object if the dma_fence is backed by a UFO, or
   *  * NULL otherwise.
-@@ -194,7 +220,7 @@ to_pvr_queue_job_fence(struct dma_fence *f)
+@@ -195,7 +220,7 @@ to_pvr_queue_job_fence(struct dma_fence *f)
  	if (sched_fence)
  		f = sched_fence->parent;
  
@@ -2221,7 +2225,7 @@ index 7497bca..24a8645 100644
  		return container_of(f, struct pvr_queue_fence, base);
  
  	return NULL;
-@@ -249,7 +275,7 @@ pvr_queue_fence_alloc(void)
+@@ -250,7 +275,7 @@ pvr_queue_fence_alloc(void)
  {
  	struct pvr_queue_fence *fence;
  
@@ -2230,7 +2234,7 @@ index 7497bca..24a8645 100644
  	if (!fence)
  		return NULL;
  
-@@ -349,11 +375,14 @@ static u32 ufo_cmds_size(u32 elem_count)
+@@ -350,11 +375,14 @@ static u32 ufo_cmds_size(u32 elem_count)
  
  static u32 job_cmds_size(struct pvr_job *job, u32 ufo_wait_count)
  {
@@ -2249,7 +2253,7 @@ index 7497bca..24a8645 100644
  }
  
  static bool
-@@ -499,12 +528,16 @@ pvr_queue_get_paired_frag_job_dep(struct pvr_job *job)
+@@ -500,12 +528,16 @@ pvr_queue_get_paired_frag_job_dep(struct pvr_job *job)
  	if (!frag_job)
  		return NULL;
  
@@ -2267,7 +2271,7 @@ index 7497bca..24a8645 100644
  		if (f == &job->base.s_fence->scheduled)
  			continue;
  
-@@ -535,12 +568,13 @@ pvr_queue_prepare_job(struct drm_sched_job *sched_job,
+@@ -536,12 +568,13 @@ pvr_queue_prepare_job(struct drm_sched_job *sched_job,
  
  	if (job->type == DRM_PVR_JOB_TYPE_FRAGMENT && job->paired_job) {
  		/*
@@ -2286,7 +2290,7 @@ index 7497bca..24a8645 100644
  			return NULL;
  	}
  
-@@ -646,10 +680,7 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
+@@ -647,10 +680,7 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
  		if (!jfence)
  			continue;
  
@@ -2298,7 +2302,7 @@ index 7497bca..24a8645 100644
  		if (dma_fence_is_signaled(&jfence->base))
  			continue;
  
-@@ -664,8 +695,13 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
+@@ -665,8 +695,13 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
  		}
  	}
  
@@ -2313,7 +2317,7 @@ index 7497bca..24a8645 100644
  		jfence = to_pvr_queue_job_fence(job->paired_job->done_fence);
  		if (!WARN_ON(!jfence)) {
  			pvr_fw_object_get_fw_addr(jfence->queue->timeline_ufo.fw_obj,
-@@ -694,7 +730,7 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
+@@ -695,7 +730,7 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
  	pvr_cccb_write_command_with_header(cccb, job->fw_ccb_cmd_type, job->cmd_len, job->cmd,
  					   job->id, job->id);
  
@@ -2322,7 +2326,7 @@ index 7497bca..24a8645 100644
  	pvr_fw_object_get_fw_addr(queue->timeline_ufo.fw_obj, &ufos[0].addr);
  	ufos[0].value = job->done_fence->seqno;
  	pvr_cccb_write_command_with_header(cccb, ROGUE_FWIF_CCB_CMD_TYPE_UPDATE,
-@@ -724,10 +760,8 @@ static struct dma_fence *pvr_queue_run_job(struct drm_sched_job *sched_job)
+@@ -725,10 +760,8 @@ static struct dma_fence *pvr_queue_run_job(struct drm_sched_job *sched_job)
  	}
  
  	/* The only kind of jobs that can be paired are geometry and fragment, and
@@ -2335,7 +2339,7 @@ index 7497bca..24a8645 100644
  	 */
  	if (WARN_ON(job->paired_job &&
  		    (job->type != DRM_PVR_JOB_TYPE_GEOMETRY ||
-@@ -766,6 +800,9 @@ static struct dma_fence *pvr_queue_run_job(struct drm_sched_job *sched_job)
+@@ -767,6 +800,9 @@ static struct dma_fence *pvr_queue_run_job(struct drm_sched_job *sched_job)
  						 job->hwrt,
  						 frag_job->fw_ccb_cmd_type ==
  						 ROGUE_FWIF_CCB_CMD_TYPE_FRAG_PR);
@@ -2345,7 +2349,7 @@ index 7497bca..24a8645 100644
  	} else {
  		struct pvr_queue *queue = container_of(job->base.sched,
  						       struct pvr_queue, scheduler);
-@@ -773,6 +810,8 @@ static struct dma_fence *pvr_queue_run_job(struct drm_sched_job *sched_job)
+@@ -774,6 +810,8 @@ static struct dma_fence *pvr_queue_run_job(struct drm_sched_job *sched_job)
  		pvr_cccb_send_kccb_kick(pvr_dev, &queue->cccb,
  					pvr_context_get_fw_addr(job->ctx) + queue->ctx_offset,
  					job->hwrt);
@@ -2354,7 +2358,7 @@ index 7497bca..24a8645 100644
  	}
  
  	return dma_fence_get(job->done_fence);
-@@ -902,16 +941,16 @@ static const struct drm_sched_backend_ops pvr_queue_sched_ops = {
+@@ -903,16 +941,16 @@ static const struct drm_sched_backend_ops pvr_queue_sched_ops = {
  };
  
  /**
@@ -2378,7 +2382,7 @@ index 7497bca..24a8645 100644
  {
  	struct drm_sched_fence *sched_fence = f ? to_drm_sched_fence(f) : NULL;
  
-@@ -919,10 +958,7 @@ bool pvr_queue_fence_is_ufo_backed(struct dma_fence *f)
+@@ -920,10 +958,7 @@ bool pvr_queue_fence_is_ufo_backed(struct dma_fence *f)
  	    sched_fence->sched->ops == &pvr_queue_sched_ops)
  		return true;
  
@@ -2390,7 +2394,7 @@ index 7497bca..24a8645 100644
  }
  
  /**
-@@ -954,9 +990,8 @@ pvr_queue_signal_done_fences(struct pvr_queue *queue)
+@@ -955,9 +990,8 @@ pvr_queue_signal_done_fences(struct pvr_queue *queue)
  }
  
  /**
@@ -2402,7 +2406,7 @@ index 7497bca..24a8645 100644
   * @queue: Queue to check
   *
   * If we have a job waiting for CCCB, and this job now fits in the CCCB, we signal
-@@ -1169,6 +1204,8 @@ void pvr_queue_job_cleanup(struct pvr_job *job)
+@@ -1170,6 +1204,8 @@ void pvr_queue_job_cleanup(struct pvr_job *job)
  
  	if (job->base.s_fence)
  		drm_sched_job_cleanup(&job->base);
@@ -2411,16 +2415,7 @@ index 7497bca..24a8645 100644
  }
  
  /**
-@@ -1251,7 +1288,7 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
- 		.num_rqs = 1,
- 		.credit_limit = 64 * 1024,
- 		.hang_limit = 1,
--		.timeout = msecs_to_jiffies(500),
-+		.timeout = msecs_to_jiffies(SCHED_TIMEOUT_PERIOD),
- 		.timeout_wq = pvr_dev->sched_wq,
- 		.name = "pvr-queue",
- 		.dev = pvr_dev->base.dev,
-@@ -1286,7 +1323,7 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
+@@ -1287,7 +1323,7 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
  	if (ctx_state_size < 0)
  		return ERR_PTR(ctx_state_size);
  

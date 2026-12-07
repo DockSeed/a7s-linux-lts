@@ -13,6 +13,47 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
+## [6.18.67-R1] - 2026-12-07
+
+The recipe of 6.18.66-R1 on Linux 6.18.67; the kernel configuration and the
+device tree are the same.
+`sudo a7s-kernel-update` on a board with an earlier release installs this one.
+
+### Changed
+
+- Linux 6.18.67 (longterm) as the base, up from 6.18.66, with the fixes of that
+  stable release
+  ([ChangeLog-6.18.67](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.67)).
+- One CVE fix dropped, because 6.18.67 carries it:
+  `net-sched-codel-bound-the-dropping-loop-per-dequeue-call` (upstream
+  7f4a5ec6258f, in 6.18.67 as ed745a8f0c8a). Stable's hunks for
+  `include/net/codel.h` and `include/net/codel_impl.h` are the same as ours,
+  line for line, so the patch applied in reverse.
+- `drm-imagination-carry-the-mainline-driver` regenerated: 6.18.67 backports
+  mainline 2224d6642136 `drm/imagination: Set scheduler timeout period higher
+  than Firmware timeout` (`SCHED_TIMEOUT_PERIOD` and the scheduler timeout in
+  `pvr_queue.c`), which the carry already has. The patch no longer adds those two
+  lines; only its `pvr_queue.c` section changed, and the text names the
+  backport. The directory `drivers/gpu/drm/imagination/` after the series is
+  byte for byte the one of 6.18.66.
+- Nine patches only had their hunks moved by stable, so only the line numbers
+  of 23 hunk headers are updated, not the patched code: backport
+  `net-stmmac-move-msi-data-out-of-struct-stmmac_priv`; our
+  `net-stmmac-retry-a-failed-rx-refill-from-a-timer` and
+  `bluetooth-btusb-request-the-reset-gpio-only-where-a-handler-uses-it`; CVE
+  fixes `mm-fix-deferred-split-queue-races-during-migration`,
+  `perf-core-fill-branch-entries-with-a-single-assignment`,
+  `smb-client-fix-stale-page-cache-in-insert-collapse-range`,
+  `nvme-fix-command-effects-log-lifetime-for-multipath-heads`,
+  `btrfs-don-t-stash-io-uring-encoded-data-across-eagain` and
+  `cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-in-is-in-v2-mode`. The
+  whole series (286 patches) now applies at fuzz 0 without offsets, and the
+  patched tree is the same as before the stable update (apart from the stable
+  changes themselves).
+- `make a7s_defconfig && make savedefconfig` gives the same `config` as on
+  6.18.66 (compared in the same environment, apart from the header comment, which
+  names the new version).
+
 ## [6.18.66-R1] - 2026-12-01
 
 The recipe of 6.18.65-R2 on Linux 6.18.66, with PPI partitions for the two

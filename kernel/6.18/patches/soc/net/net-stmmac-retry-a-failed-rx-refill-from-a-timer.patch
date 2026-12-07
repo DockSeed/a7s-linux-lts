@@ -204,7 +204,7 @@ Assisted-by: Claude
  		if (queue < tx_queues_cnt)
  			napi_enable(&ch->tx_napi);
  	}
-@@ -5863,6 +5884,57 @@
+@@ -5865,6 +5886,57 @@
  	return count;
  }
  
@@ -262,7 +262,7 @@ Assisted-by: Claude
  static int stmmac_napi_poll_rx(struct napi_struct *napi, int budget)
  {
  	struct stmmac_channel *ch =
-@@ -5878,6 +5950,8 @@
+@@ -5880,6 +5952,8 @@
  	u64_stats_update_end(&rxq_stats->napi_syncp);
  
  	work_done = stmmac_rx(priv, budget, chan);
@@ -271,7 +271,7 @@ Assisted-by: Claude
  	if (work_done < budget && napi_complete_done(napi, work_done)) {
  		unsigned long flags;
  
-@@ -7469,6 +7543,8 @@
+@@ -7471,6 +7545,8 @@
  
  		if (queue < priv->plat->rx_queues_to_use) {
  			netif_napi_add(dev, &ch->rx_napi, stmmac_napi_poll_rx);
