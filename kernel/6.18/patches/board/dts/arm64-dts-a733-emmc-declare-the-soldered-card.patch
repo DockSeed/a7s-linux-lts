@@ -228,7 +228,7 @@ Assisted-by: Claude
  };
  
  struct sunxi_mmc_host {
-@@ -2243,6 +2253,7 @@
+@@ -2245,6 +2255,7 @@
  	.can_auto_cmd23 = true,
  	.can_wait_busy = true,
  	.can_hsq = true,
@@ -236,7 +236,7 @@ Assisted-by: Claude
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
-@@ -2608,6 +2619,19 @@
+@@ -2610,6 +2621,19 @@
  			goto error_free_dma;
  	}
  

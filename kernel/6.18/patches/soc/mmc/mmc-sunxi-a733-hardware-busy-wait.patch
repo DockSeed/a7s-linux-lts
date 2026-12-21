@@ -335,7 +335,7 @@ Assisted-by: Claude
  	mmc_writel(host, REG_CARG, arg);
  	mmc_writel(host, REG_CMDR, cmd_val);
  
-@@ -576,6 +657,9 @@
+@@ -578,6 +659,9 @@
  	mmc_writel(host, REG_RINTR, 0xffff);
  }
  
@@ -345,7 +345,7 @@ Assisted-by: Claude
  static void sunxi_mmc_dump_errinfo(struct sunxi_mmc_host *host)
  {
  	struct mmc_command *cmd = host->mrq->cmd;
-@@ -598,7 +682,8 @@
+@@ -600,7 +684,8 @@
  		host->int_sum & SDXC_DATA_TIMEOUT ? " DTO"    : "",
  		host->int_sum & SDXC_FIFO_RUN_ERROR  ? " FE"     : "",
  		host->int_sum & SDXC_HARD_WARE_LOCKED ? " HL"     : "",
@@ -355,7 +355,7 @@ Assisted-by: Claude
  		host->int_sum & SDXC_END_BIT_ERROR   ? " EBE"    : ""
  		);
  }
-@@ -642,7 +727,62 @@
+@@ -644,7 +729,62 @@
  	return mrq->data->blocks > 1;
  }
  
@@ -419,7 +419,7 @@ Assisted-by: Claude
  static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
  {
  	struct mmc_request *mrq = host->mrq;
-@@ -652,7 +792,7 @@
+@@ -654,7 +794,7 @@
  	mmc_writel(host, REG_IMASK, host->sdio_imask);
  	mmc_writel(host, REG_IDIE, 0);
  
@@ -428,7 +428,7 @@ Assisted-by: Claude
  		sunxi_mmc_dump_errinfo(host);
  		mrq->cmd->error = -ETIMEDOUT;
  
-@@ -688,6 +828,16 @@
+@@ -690,6 +830,16 @@
  	}
  
  	if (data) {
@@ -445,7 +445,7 @@ Assisted-by: Claude
  		mmc_writel(host, REG_IDST, 0x337);
  		mmc_writel(host, REG_DMAC, 0);
  		rval = mmc_readl(host, REG_GCTRL);
-@@ -703,6 +853,18 @@
+@@ -705,6 +855,18 @@
  
  	mmc_writel(host, REG_RINTR, 0xffff);
  
@@ -464,7 +464,7 @@ Assisted-by: Claude
  	host->mrq = NULL;
  	host->int_sum = 0;
  	host->wait_dma = false;
-@@ -710,12 +872,234 @@
+@@ -712,12 +874,234 @@
  	return host->manual_stop_mrq ? IRQ_WAKE_THREAD : IRQ_HANDLED;
  }
  
@@ -700,7 +700,7 @@ Assisted-by: Claude
  	bool sdio_int = false;
  	irqreturn_t ret = IRQ_HANDLED;
  
-@@ -729,6 +1113,8 @@
+@@ -731,6 +1115,8 @@
  
  	mrq = host->mrq;
  	if (mrq) {
@@ -709,7 +709,7 @@ Assisted-by: Claude
  		if (idma_int & SDXC_IDMAC_RECEIVE_INTERRUPT)
  			host->wait_dma = false;
  
-@@ -740,11 +1126,35 @@
+@@ -742,11 +1128,35 @@
  			mmc_writel(host, REG_IMASK,
  				   host->sdio_imask | SDXC_COMMAND_DONE);
  		/* Don't wait for dma on error */
@@ -749,7 +749,7 @@ Assisted-by: Claude
  	}
  
  	if (msk_int & SDXC_SDIO_INTERRUPT)
-@@ -755,12 +1165,17 @@
+@@ -757,12 +1167,17 @@
  
  	if (finalize)
  		ret = sunxi_mmc_finalize_request(host);
@@ -767,7 +767,7 @@ Assisted-by: Claude
  	if (sdio_int)
  		mmc_signal_sdio_irq(host->mmc);
  
-@@ -1362,6 +1777,13 @@
+@@ -1364,6 +1779,13 @@
  	rval &= ~(SDXC_CARD_THLD_SIZE_MASK | SDXC_CARD_WR_THLD_ENB |
  		  SDXC_CARD_RD_THLD_ENB);
  
@@ -781,7 +781,7 @@ Assisted-by: Claude
  	if (data->blksz <= SDXC_CARD_THLD_SIZE_MAX) {
  		if (data->flags & MMC_DATA_WRITE) {
  			/*
-@@ -1488,7 +1910,16 @@
+@@ -1490,7 +1912,16 @@
  		mmc_writel(host, REG_ECMD, SDXC_AUTO_CMD23_EN);
  	}
  
@@ -798,7 +798,7 @@ Assisted-by: Claude
  	host->wait_dma = wait_dma;
  	mmc_writel(host, REG_IMASK, host->sdio_imask | imask);
  	mmc_writel(host, REG_CARG, cmd->arg);
-@@ -1753,6 +2184,7 @@
+@@ -1755,6 +2186,7 @@
  	.mask_data0 = true,
  	.needs_new_timings = true,
  	.fifoth = 0x300f00f0,
@@ -806,7 +806,7 @@ Assisted-by: Claude
  };
  
  static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
-@@ -1763,6 +2195,7 @@
+@@ -1765,6 +2197,7 @@
  	.needs_new_timings = true,
  	.can_hs400 = true,
  	.can_auto_cmd23 = true,
@@ -814,7 +814,7 @@ Assisted-by: Claude
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
-@@ -2000,6 +2433,8 @@
+@@ -2002,6 +2435,8 @@
  	host->dev = &pdev->dev;
  	host->mmc = mmc;
  	spin_lock_init(&host->lock);
@@ -823,7 +823,7 @@ Assisted-by: Claude
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -2097,6 +2532,16 @@
+@@ -2099,6 +2534,16 @@
  	if (host->cfg->can_auto_cmd23)
  		mmc->caps |= MMC_CAP_CMD23;
  
@@ -840,7 +840,7 @@ Assisted-by: Claude
  	ret = mmc_of_parse(mmc);
  	if (ret)
  		goto error_free_dma;
-@@ -2160,6 +2605,8 @@
+@@ -2162,6 +2607,8 @@
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  
  	mmc_remove_host(mmc);

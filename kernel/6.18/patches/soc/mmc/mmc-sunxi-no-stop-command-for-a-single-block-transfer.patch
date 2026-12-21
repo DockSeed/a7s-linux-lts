@@ -121,7 +121,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -603,6 +603,45 @@
+@@ -605,6 +605,45 @@
  		);
  }
  
@@ -167,7 +167,7 @@ Assisted-by: Claude
  /* Called in interrupt context! */
  static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
  {
-@@ -619,7 +658,8 @@
+@@ -621,7 +660,8 @@
  
  		if (data) {
  			data->error = -ETIMEDOUT;

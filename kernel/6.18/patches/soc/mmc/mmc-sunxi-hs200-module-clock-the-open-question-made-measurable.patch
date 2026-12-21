@@ -183,7 +183,7 @@ Assisted-by: Claude
  	 * Hardware busy wait (cfg->can_wait_busy). busy_wait is set while a
  	 * request has finished on the bus and the card still holds DAT0;
  	 * busy_seq tells busy_work which wait it was started for, because the
-@@ -1580,7 +1590,45 @@
+@@ -1582,7 +1592,45 @@
  	     * 1x and SDR104 has the same condition.
  	     */
  	    ios->timing == MMC_TIMING_UHS_SDR104 ||
@@ -230,7 +230,7 @@ Assisted-by: Claude
  		div = 2;
  		clock <<= 1;
  	}
-@@ -1683,6 +1731,39 @@
+@@ -1685,6 +1733,39 @@
  	/* And we just enabled our clock back */
  	mmc->actual_clock = rate;
  

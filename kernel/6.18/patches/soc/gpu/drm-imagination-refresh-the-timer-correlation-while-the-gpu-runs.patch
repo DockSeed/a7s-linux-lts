@@ -109,7 +109,7 @@ Assisted-by: Claude
  int
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -260,6 +260,8 @@
+@@ -261,6 +261,8 @@
  	if (!READ_ONCE(pvr_dev->fw_dev.initialised))
  		goto out_pm_runtime_put;
  

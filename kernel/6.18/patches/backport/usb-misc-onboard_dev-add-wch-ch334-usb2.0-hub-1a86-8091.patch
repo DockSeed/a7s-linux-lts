@@ -35,7 +35,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  static const struct onboard_dev_pdata xmos_xvf3500_data = {
  	.reset_us = 1,
  	.num_supplies = 2,
-@@ -146,6 +153,7 @@ static const struct of_device_id onboard_dev_match[] = {
+@@ -147,6 +154,7 @@ static const struct of_device_id onboard_dev_match[] = {
  	{ .compatible = "usbbda,5411", .data = &realtek_rts5411_data, },
  	{ .compatible = "usbbda,414", .data = &realtek_rts5411_data, },
  	{ .compatible = "usbbda,5414", .data = &realtek_rts5411_data, },

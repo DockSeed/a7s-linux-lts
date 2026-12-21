@@ -52,7 +52,7 @@ index 0685d2715..7416bea0e 100644
  };
  
  struct sunxi_mmc_host {
-@@ -3082,6 +3091,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_mmc_cfg = {
+@@ -3084,6 +3093,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_mmc_cfg = {
  	 * except for SDUC cards. can_wait_busy above is what makes it safe.
  	 */
  	.can_hsq = true,
@@ -60,7 +60,7 @@ index 0685d2715..7416bea0e 100644
  };
  
  static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
-@@ -3432,9 +3442,11 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -3434,9 +3444,11 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	 * use HS DDR mode for their eMMC chips.
  	 *
  	 * We still enable HS DDR modes for all the other controller

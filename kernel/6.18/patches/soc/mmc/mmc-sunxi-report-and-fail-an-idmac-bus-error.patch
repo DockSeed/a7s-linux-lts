@@ -146,7 +146,7 @@ Assisted-by: Claude
  
  	mmc_writel(host, REG_DMAC,
  		   SDXC_IDMAC_FIX_BURST | SDXC_IDMAC_IDMA_ON);
-@@ -1081,12 +1102,13 @@
+@@ -1083,12 +1104,13 @@
  	mmc_writel(host, REG_IMASK, host->sdio_imask);
  	mmc_writel(host, REG_IDIE, 0);
  
@@ -162,7 +162,7 @@ Assisted-by: Claude
  			if (sunxi_mmc_needs_manual_stop(mrq))
  				host->manual_stop_mrq = mrq;
  		}
-@@ -1141,6 +1163,7 @@
+@@ -1143,6 +1165,7 @@
  
  	host->mrq = NULL;
  	host->int_sum = 0;
@@ -170,7 +170,7 @@ Assisted-by: Claude
  	host->wait_dma = false;
  
  	return host->manual_stop_mrq ? IRQ_WAKE_THREAD : IRQ_HANDLED;
-@@ -1436,13 +1459,37 @@
+@@ -1438,13 +1461,37 @@
  
  		host->int_sum |= msk_int;
  

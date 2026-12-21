@@ -95,7 +95,7 @@ Assisted-by: Claude
  	 * The host waits for the card to release DAT0 after a write and after
  	 * an R1b command, i.e. it offers MMC_CAP_WAIT_WHILE_BUSY. Needs the
  	 * SMHC_THLD BCIG busy-clear interrupt and SMHC_STATUS CARD_BUSY.
-@@ -1518,14 +1528,29 @@
+@@ -1520,14 +1530,29 @@
  	mmc_writel(host, REG_DS_DL_REG, rval);
  
  	/*
@@ -130,7 +130,7 @@ Assisted-by: Claude
  	mmc_writel(host, REG_EMMC_DSBD, rval);
  }
  
-@@ -2528,6 +2553,22 @@
+@@ -2530,6 +2555,22 @@
  	 * retry recalibration rather than as a constant.
  	 */
  	.ds_dl = 20,

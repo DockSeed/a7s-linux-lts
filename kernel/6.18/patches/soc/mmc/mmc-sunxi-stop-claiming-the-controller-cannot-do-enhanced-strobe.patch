@@ -103,7 +103,7 @@ Assisted-by: Claude
  
  /* SMHC_ECMD, UM 11.3.8.34: with the bit set, the controller sends CMD23 by
   * itself ahead of the command in SMHC_CMD; a soft reset clears the bit.
-@@ -2152,6 +2154,49 @@
+@@ -2154,6 +2156,49 @@
  }
  
  /*
@@ -153,7 +153,7 @@ Assisted-by: Claude
   * HS400 data-strobe tuning.
   *
   * In HS400 the card drives a data strobe alongside the data lines and the
-@@ -2395,6 +2440,7 @@
+@@ -2397,6 +2442,7 @@
  	.card_hw_reset	 = sunxi_mmc_hw_reset,
  	.card_busy	 = sunxi_mmc_card_busy,
  	.execute_hs400_tuning = sunxi_mmc_execute_hs400_tuning,
@@ -161,7 +161,7 @@ Assisted-by: Claude
  };
  
  static const struct sunxi_mmc_clk_delay sunxi_mmc_clk_delays[] = {
-@@ -2947,12 +2993,25 @@
+@@ -2949,12 +2995,25 @@
  	/*
  	 * HS400 is only wired up on controllers that carry the data-strobe
  	 * delay path (cfg->can_hs400). Elsewhere, mask it out so a stray

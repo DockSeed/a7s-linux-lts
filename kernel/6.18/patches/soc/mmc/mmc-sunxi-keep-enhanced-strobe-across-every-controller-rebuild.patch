@@ -163,7 +163,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1614,11 +1614,51 @@
+@@ -1616,11 +1616,51 @@
  }
  
  /*
@@ -215,7 +215,7 @@ Assisted-by: Claude
   */
  static void sunxi_mmc_hs400_enable(struct sunxi_mmc_host *host,
  				   struct mmc_ios *ios)
-@@ -1650,6 +1690,14 @@
+@@ -1652,6 +1692,14 @@
  		rval = mmc_readl(host, REG_DS_DL_REG);
  		rval &= ~(SDXC_DS_DL_SW_MASK | SDXC_CAL_DL_SW_EN);
  		mmc_writel(host, REG_DS_DL_REG, rval);
@@ -230,7 +230,7 @@ Assisted-by: Claude
  		return;
  	}
  
-@@ -1718,6 +1766,19 @@
+@@ -1720,6 +1768,19 @@
  	else
  		rval &= ~SDXC_HALF_START_BIT;
  	mmc_writel(host, REG_EMMC_DSBD, rval);
@@ -250,7 +250,7 @@ Assisted-by: Claude
  }
  
  static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
-@@ -2340,20 +2401,16 @@
+@@ -2342,20 +2403,16 @@
   *
   * The rest of the HS400 register recipe is unchanged and still comes from
   * sunxi_mmc_hs400_enable(), which the core reaches through mmc_set_timing()

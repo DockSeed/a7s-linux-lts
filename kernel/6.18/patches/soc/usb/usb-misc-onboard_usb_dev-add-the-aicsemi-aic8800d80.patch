@@ -53,7 +53,7 @@ Assisted-by: Claude
  static const struct onboard_dev_pdata xmos_xvf3500_data = {
  	.reset_us = 1,
  	.num_supplies = 2,
-@@ -160,6 +168,7 @@ static const struct of_device_id onboard_dev_match[] = {
+@@ -161,6 +169,7 @@ static const struct of_device_id onboard_dev_match[] = {
  	{ .compatible = "usb2109,2817", .data = &vialab_vl817_data, },
  	{ .compatible = "usb20b1,0013", .data = &xmos_xvf3500_data, },
  	{ .compatible = "usb5986,1198", .data = &bison_intcamera_data, },

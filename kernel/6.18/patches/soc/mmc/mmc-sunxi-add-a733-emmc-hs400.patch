@@ -83,7 +83,7 @@ Assisted-by: Claude
  };
  
  static int sunxi_mmc_reset_host(struct sunxi_mmc_host *host)
-@@ -528,6 +548,22 @@
+@@ -530,6 +550,22 @@
  
  		if (mrq->stop)
  			mrq->stop->error = -ETIMEDOUT;
@@ -106,7 +106,7 @@ Assisted-by: Claude
  	} else {
  		if (mrq->cmd->flags & MMC_RSP_136) {
  			mrq->cmd->resp[0] = mmc_readl(host, REG_RESP3);
-@@ -562,7 +598,8 @@
+@@ -564,7 +600,8 @@
  	host->int_sum = 0;
  	host->wait_dma = false;
  
@@ -116,7 +116,7 @@ Assisted-by: Claude
  }
  
  static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
-@@ -632,13 +669,6 @@
+@@ -634,13 +671,6 @@
  	mrq = host->manual_stop_mrq;
  	spin_unlock_irqrestore(&host->lock, iflags);
  
@@ -130,7 +130,7 @@ Assisted-by: Claude
  	/*
  	 * We will never have more than one outstanding request,
  	 * and we do not complete the request until after
-@@ -647,14 +677,48 @@
+@@ -649,14 +679,48 @@
  	 * Additionally we have wait states within this function
  	 * so having it in a lock is a very bad idea.
  	 */
@@ -182,7 +182,7 @@ Assisted-by: Claude
  	return IRQ_HANDLED;
  }
  
-@@ -711,8 +775,8 @@
+@@ -713,8 +777,8 @@
  	 * yet. The best rate have been obtained by simply setting the
  	 * delay to 0, as Allwinner does in its BSP.
  	 *
@@ -193,7 +193,7 @@ Assisted-by: Claude
  	 */
  	writel(SDXC_CAL_DL_SW_EN, host->reg_base + reg_off);
  
-@@ -757,6 +821,82 @@
+@@ -759,6 +823,82 @@
  	return 0;
  }
  
@@ -276,7 +276,7 @@ Assisted-by: Claude
  static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
  				  struct mmc_ios *ios)
  {
-@@ -778,13 +918,14 @@
+@@ -780,13 +920,14 @@
  	/*
  	 * Under the old timing mode, 8 bit DDR requires the module
  	 * clock to be double the card clock. Under the new timing
@@ -297,7 +297,7 @@ Assisted-by: Claude
  	    (host->use_new_timings ||
  	     ios->bus_width == MMC_BUS_WIDTH_8)) {
  		div = 2;
-@@ -849,12 +990,13 @@
+@@ -851,12 +992,13 @@
  		return ret;
  
  	/*
@@ -316,7 +316,7 @@ Assisted-by: Claude
  
  	ret = sunxi_mmc_oclk_onoff(host, 1);
  	if (ret)
-@@ -1207,6 +1349,15 @@
+@@ -1209,6 +1351,15 @@
  	.needs_new_timings = true,
  };
  
@@ -332,7 +332,7 @@ Assisted-by: Claude
  static const struct of_device_id sunxi_mmc_of_match[] = {
  	{ .compatible = "allwinner,sun4i-a10-mmc", .data = &sun4i_a10_cfg },
  	{ .compatible = "allwinner,sun5i-a13-mmc", .data = &sun5i_a13_cfg },
-@@ -1219,6 +1370,7 @@
+@@ -1221,6 +1372,7 @@
  	{ .compatible = "allwinner,sun50i-a100-mmc", .data = &sun20i_d1_cfg },
  	{ .compatible = "allwinner,sun50i-a100-emmc", .data = &sun50i_a100_emmc_cfg },
  	{ .compatible = "allwinner,sun50i-h616-mmc", .data = &sun50i_h616_cfg },
@@ -340,7 +340,7 @@ Assisted-by: Claude
  	{ /* sentinel */ }
  };
  MODULE_DEVICE_TABLE(of, sunxi_mmc_of_match);
-@@ -1461,8 +1613,15 @@
+@@ -1463,8 +1615,15 @@
  		mmc->caps2 &= ~MMC_CAP2_HS200;
  	}
  

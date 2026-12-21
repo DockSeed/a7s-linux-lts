@@ -56,7 +56,7 @@ Assisted-by: Claude
 ---
 --- i/drivers/mmc/host/sunxi-mmc.c
 +++ w/drivers/mmc/host/sunxi-mmc.c
-@@ -1388,21 +1388,108 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)
+@@ -1390,21 +1390,108 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)
  {
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  

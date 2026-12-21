@@ -754,7 +754,7 @@ Assisted-by: Claude
  int
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -152,9 +152,13 @@
+@@ -153,9 +153,13 @@
  	if (rpm_resume)
  		enable_irq(pvr_dev->irq);
  
@@ -769,7 +769,7 @@ Assisted-by: Claude
  
  	err = pvr_wait_for_fw_boot(pvr_dev);
  	if (err) {
-@@ -165,17 +169,22 @@
+@@ -166,17 +170,22 @@
  		 * gates the clocks right after this returns.
  		 */
  		pvr_fw_stop_force(pvr_dev);
@@ -794,7 +794,7 @@ Assisted-by: Claude
  	if (rpm_resume)
  		disable_irq(pvr_dev->irq);
  
-@@ -261,6 +270,7 @@
+@@ -262,6 +271,7 @@
  		goto out_pm_runtime_put;
  
  	pvr_fw_time_corr_refresh(pvr_dev);

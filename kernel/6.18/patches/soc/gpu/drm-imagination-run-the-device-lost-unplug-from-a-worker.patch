@@ -123,7 +123,7 @@ Assisted-by: Claude
  	}
  }
  
-@@ -250,6 +265,7 @@
+@@ -251,6 +266,7 @@
  pvr_watchdog_init(struct pvr_device *pvr_dev)
  {
  	INIT_DELAYED_WORK(&pvr_dev->watchdog.work, pvr_watchdog_worker);
@@ -131,7 +131,7 @@ Assisted-by: Claude
  
  	return 0;
  }
-@@ -616,6 +632,7 @@
+@@ -617,6 +633,7 @@
  pvr_watchdog_fini(struct pvr_device *pvr_dev)
  {
  	cancel_delayed_work_sync(&pvr_dev->watchdog.work);

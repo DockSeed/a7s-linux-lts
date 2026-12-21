@@ -94,7 +94,7 @@ index a14c98e..0685d27 100644
  };
  
  /*
-@@ -1160,6 +1174,7 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
+@@ -1162,6 +1176,7 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
  	}
  	if (host->cfg->can_wait_busy)
  		cancel_delayed_work(&host->done_work);
@@ -102,7 +102,7 @@ index a14c98e..0685d27 100644
  
  	host->mrq = NULL;
  	host->int_sum = 0;
-@@ -1431,6 +1446,106 @@ static void sunxi_mmc_done_work(struct work_struct *work)
+@@ -1433,6 +1448,106 @@ static void sunxi_mmc_done_work(struct work_struct *work)
  	sunxi_mmc_complete_deferred(host, mrq, ret);
  }
  
@@ -209,7 +209,7 @@ index a14c98e..0685d27 100644
  static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
  {
  	struct sunxi_mmc_host *host = dev_id;
-@@ -2511,6 +2626,16 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -2513,6 +2628,16 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  	host->mrq = mrq;
  	host->req_seq++;
  
@@ -226,7 +226,7 @@ index a14c98e..0685d27 100644
  	/*
  	 * Bound the case the UM leaves open: a command whose done bit never
  	 * arrives because the controller is holding it for the busy. The busy
-@@ -3225,6 +3350,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -3227,6 +3352,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	spin_lock_init(&host->lock);
  	INIT_DELAYED_WORK(&host->busy_work, sunxi_mmc_busy_work);
  	INIT_DELAYED_WORK(&host->done_work, sunxi_mmc_done_work);
@@ -234,7 +234,7 @@ index a14c98e..0685d27 100644
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -3442,6 +3568,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+@@ -3444,6 +3570,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
  	mmc_remove_host(mmc);
  	cancel_delayed_work_sync(&host->busy_work);
  	cancel_delayed_work_sync(&host->done_work);

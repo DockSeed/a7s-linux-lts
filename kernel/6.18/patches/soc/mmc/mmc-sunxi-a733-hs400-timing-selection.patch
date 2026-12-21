@@ -53,7 +53,7 @@ Assisted-by: Claude
  #define SDXC_CSDC_HS400			0x6	  /* CSDC: HS400 speed mode */
  #define SDXC_CSDC_OTHER			0x3	  /* CSDC: non-HS400 speed mode */
  #define SDXC_DS_DL_SW_MASK		0x3f	  /* DS_DL: 6-bit SW delay */
-@@ -864,17 +865,25 @@
+@@ -866,17 +867,25 @@
  	/* CRC-status detect = HS400 speed mode (UM SMHC_CSDC[3:0] = 0b110) */
  	rval = mmc_readl(host, REG_CSDC);
  	rval &= ~SDXC_CSDC_CRC_DET_MASK;
@@ -83,7 +83,7 @@ Assisted-by: Claude
  	 * Data-strobe delay: enable the software delay line, load
  	 * host->ds_dl. Stays 0: at 150 MHz every delay reads back, the
  	 * sweep was dropped, and the UM prescribes no value.
-@@ -899,13 +908,13 @@
+@@ -901,13 +910,13 @@
  
  static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
  				  struct mmc_ios *ios)
@@ -98,7 +98,7 @@ Assisted-by: Claude
  	if (ret)
  		return ret;
  
-@@ -921,20 +930,37 @@
+@@ -923,20 +932,37 @@
  	 * mode, all DDR modes require a doubled module clock. HS400 is
  	 * 8-bit DDR and uses the same 2x module clock: silicon shows a
  	 * 200 MHz HS400 card (module 400 MHz, CCLK_DIV=0) sustains reads,
@@ -138,7 +138,7 @@ Assisted-by: Claude
  			dev_err(mmc_dev(mmc),
  				"error setting new timing mode\n");
  			return ret;
-@@ -958,13 +984,13 @@
+@@ -960,13 +986,13 @@
  		return ret;
  	}
  

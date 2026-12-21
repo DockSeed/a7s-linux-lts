@@ -25,7 +25,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -935,12 +935,13 @@ static void sunxi_mmc_hs400_enable(struct sunxi_mmc_host *host,
+@@ -937,12 +937,13 @@ static void sunxi_mmc_hs400_enable(struct sunxi_mmc_host *host,
  static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
  				  struct mmc_ios *ios)
  {
@@ -39,7 +39,7 @@ Assisted-by: Claude
  	if (ret)
  		return ret;
  
-@@ -1007,12 +1008,34 @@ static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
+@@ -1009,12 +1010,34 @@ static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
  	if (ret) {
  		dev_err(mmc_dev(mmc), "error setting clk to %ld: %d\n",
  			rate, ret);

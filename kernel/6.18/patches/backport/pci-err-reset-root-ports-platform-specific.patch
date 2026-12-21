@@ -39,7 +39,7 @@ Assisted-by: Claude
 diff --git a/include/linux/pci.h b/include/linux/pci.h
 --- a/include/linux/pci.h
 +++ b/include/linux/pci.h
-@@ -615,6 +615,7 @@
+@@ -617,6 +617,7 @@
  	void (*release_fn)(struct pci_host_bridge *);
  	int (*enable_device)(struct pci_host_bridge *bridge, struct pci_dev *dev);
  	void (*disable_device)(struct pci_host_bridge *bridge, struct pci_dev *dev);

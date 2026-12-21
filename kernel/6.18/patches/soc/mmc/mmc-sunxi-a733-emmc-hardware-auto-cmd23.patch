@@ -84,7 +84,7 @@ Assisted-by: Claude
  	/* SMHC_FIFOTH value; 0 selects SDXC_FIFOTH_DEFAULT */
  	u32 fifoth;
  
-@@ -612,6 +624,15 @@
+@@ -614,6 +626,15 @@
  			mrq->cmd->resp[0] = mmc_readl(host, REG_RESP0);
  		}
  
@@ -100,7 +100,7 @@ Assisted-by: Claude
  		if (data)
  			data->bytes_xfered = data->blocks * data->blksz;
  	}
-@@ -1271,6 +1292,7 @@
+@@ -1273,6 +1294,7 @@
  	u32 imask = SDXC_INTERRUPT_ERROR_BIT;
  	u32 cmd_val = SDXC_START | (cmd->opcode & 0x3f);
  	bool wait_dma = host->wait_dma;
@@ -108,7 +108,7 @@ Assisted-by: Claude
  	int ret;
  
  	/* Check for set_ios errors (should never happen) */
-@@ -1306,7 +1328,16 @@
+@@ -1308,7 +1330,16 @@
  		if ((cmd->flags & MMC_CMD_MASK) == MMC_CMD_ADTC) {
  			cmd_val |= SDXC_DATA_EXPIRE | SDXC_WAIT_PRE_OVER;
  
@@ -126,7 +126,7 @@ Assisted-by: Claude
  				imask |= SDXC_AUTO_COMMAND_DONE;
  				cmd_val |= SDXC_SEND_AUTO_STOP;
  			} else {
-@@ -1350,6 +1381,15 @@
+@@ -1352,6 +1383,15 @@
  		sunxi_mmc_start_dma(host, data);
  	}
  
@@ -142,7 +142,7 @@ Assisted-by: Claude
  	host->mrq = mrq;
  	host->wait_dma = wait_dma;
  	mmc_writel(host, REG_IMASK, host->sdio_imask | imask);
-@@ -1586,6 +1626,7 @@
+@@ -1588,6 +1628,7 @@
  	.mask_data0 = true,
  	.needs_new_timings = true,
  	.can_hs400 = true,
@@ -150,7 +150,7 @@ Assisted-by: Claude
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
-@@ -1873,6 +1914,15 @@
+@@ -1875,6 +1916,15 @@
  				     "allwinner,sun50i-h5-emmc"))
  		mmc->caps      |= MMC_CAP_1_8V_DDR | MMC_CAP_3_3V_DDR;
  

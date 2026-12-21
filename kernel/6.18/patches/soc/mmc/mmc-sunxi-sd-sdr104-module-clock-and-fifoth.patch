@@ -87,7 +87,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -994,7 +994,28 @@
+@@ -996,7 +996,28 @@
  	if ((ios->timing == MMC_TIMING_MMC_DDR52 &&
  	     (host->use_new_timings ||
  	      ios->bus_width == MMC_BUS_WIDTH_8)) ||
@@ -117,7 +117,7 @@ Assisted-by: Claude
  		div = 2;
  		clock <<= 1;
  	}
-@@ -1656,6 +1677,44 @@
+@@ -1658,6 +1679,44 @@
  	.needs_new_timings = true,
  };
  
@@ -162,7 +162,7 @@ Assisted-by: Claude
  static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
  	.idma_des_size_bits = 13,
  	.idma_des_shift = 2,
-@@ -1697,6 +1756,7 @@
+@@ -1699,6 +1758,7 @@
  	{ .compatible = "allwinner,sun50i-a100-mmc", .data = &sun20i_d1_cfg },
  	{ .compatible = "allwinner,sun50i-a100-emmc", .data = &sun50i_a100_emmc_cfg },
  	{ .compatible = "allwinner,sun50i-h616-mmc", .data = &sun50i_h616_cfg },

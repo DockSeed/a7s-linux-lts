@@ -331,7 +331,7 @@ Assisted-by: Claude
  #endif /* PVR_FW_STARTSTOP_H */
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -126,7 +126,16 @@
+@@ -127,7 +127,16 @@
  		disable_irq(pvr_dev->irq);
  	}
  
@@ -349,7 +349,7 @@ Assisted-by: Claude
  	if (err && rpm_suspend)
  		enable_irq(pvr_dev->irq);
  
-@@ -148,7 +157,12 @@
+@@ -149,7 +158,12 @@
  	err = pvr_wait_for_fw_boot(pvr_dev);
  	if (err) {
  		drm_err(from_pvr_device(pvr_dev), "Firmware failed to boot\n");

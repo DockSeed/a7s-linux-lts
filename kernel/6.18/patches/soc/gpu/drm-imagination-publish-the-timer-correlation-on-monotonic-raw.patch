@@ -309,7 +309,7 @@ Assisted-by: Claude
  
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -131,6 +131,8 @@
+@@ -132,6 +132,8 @@
  	 * waits for idle first and can only time out there, which sends
  	 * pvr_power_reset() to "device lost" with nothing reset.
  	 */
@@ -318,7 +318,7 @@ Assisted-by: Claude
  	if (hard_reset)
  		err = pvr_fw_stop_force(pvr_dev);
  	else
-@@ -166,6 +168,8 @@
+@@ -167,6 +169,8 @@
  		goto out;
  	}
  

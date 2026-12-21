@@ -41,7 +41,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -918,36 +918,31 @@
+@@ -920,36 +920,31 @@
  		return 0;
  
  	/*

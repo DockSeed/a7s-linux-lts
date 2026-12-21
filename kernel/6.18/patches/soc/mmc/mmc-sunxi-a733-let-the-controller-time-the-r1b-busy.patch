@@ -251,7 +251,7 @@ Assisted-by: Claude
  
  	mmc_writel(host, REG_CARG, arg);
  	mmc_writel(host, REG_CMDR, cmd_val);
-@@ -959,6 +984,26 @@
+@@ -961,6 +986,26 @@
   * not state -- in particular for an open-ended SD write, where the auto CMD12
   * carries an R1b busy of its own after the last block.
   */
@@ -278,7 +278,7 @@ Assisted-by: Claude
  static bool sunxi_mmc_wants_busy_wait(struct sunxi_mmc_host *host,
  				      struct mmc_request *mrq)
  {
-@@ -1228,8 +1273,8 @@
+@@ -1230,8 +1275,8 @@
  	struct mmc_request *mrq;
  	unsigned long iflags;
  	irqreturn_t ret = IRQ_HANDLED;
@@ -289,7 +289,7 @@ Assisted-by: Claude
  
  	spin_lock_irqsave(&host->lock, iflags);
  	if (!host->busy_wait) {
-@@ -1280,13 +1325,26 @@
+@@ -1282,13 +1327,26 @@
  	 * patch relies on that behaviour. Earlier than the grace (a work
  	 * already queued for a previous wait) proves nothing.
  	 */
@@ -319,7 +319,7 @@ Assisted-by: Claude
  
  	mrq = sunxi_mmc_end_busy_wait(host, busy, "DAT0 poll");
  	spin_unlock_irqrestore(&host->lock, iflags);
-@@ -1295,10 +1353,23 @@
+@@ -1297,10 +1355,23 @@
  }
  
  /*
@@ -347,7 +347,7 @@ Assisted-by: Claude
   */
  static void sunxi_mmc_done_work(struct work_struct *work)
  {
-@@ -1318,12 +1389,19 @@
+@@ -1320,12 +1391,19 @@
  		return;
  	}
  
@@ -373,7 +373,7 @@ Assisted-by: Claude
  	ret = sunxi_mmc_finalize_request(host);
  	spin_unlock_irqrestore(&host->lock, iflags);
  
-@@ -1334,6 +1412,7 @@
+@@ -1336,6 +1414,7 @@
  {
  	struct sunxi_mmc_host *host = dev_id;
  	struct mmc_request *mrq, *busy_mrq = NULL;
@@ -381,7 +381,7 @@ Assisted-by: Claude
  	u32 msk_int, idma_int;
  	bool finalize = false;
  	bool end_busy = false;
-@@ -1367,14 +1446,23 @@
+@@ -1369,14 +1448,23 @@
  			finalize = true;
  		else if (host->busy_wait) {
  			/*
@@ -410,7 +410,7 @@ Assisted-by: Claude
  					mod_delayed_work(system_long_wq,
  							 &host->busy_work, 0);
  			}
-@@ -1403,7 +1491,7 @@
+@@ -1405,7 +1493,7 @@
  	if (finalize)
  		ret = sunxi_mmc_finalize_request(host);
  	else if (end_busy)
@@ -419,7 +419,7 @@ Assisted-by: Claude
  
  	spin_unlock(&host->lock);
  
-@@ -2318,6 +2406,15 @@
+@@ -2320,6 +2408,15 @@
  		imask |= SDXC_COMMAND_DONE;
  	}
  
@@ -435,7 +435,7 @@ Assisted-by: Claude
  	dev_dbg(mmc_dev(mmc), "cmd %d(%08x) arg %x ie 0x%08x len %d\n",
  		cmd_val & 0x3f, cmd_val, cmd->arg, imask,
  		mrq->data ? mrq->data->blksz * mrq->data->blocks : 0);
-@@ -2354,15 +2451,33 @@
+@@ -2356,15 +2453,33 @@
  	}
  
  	/*

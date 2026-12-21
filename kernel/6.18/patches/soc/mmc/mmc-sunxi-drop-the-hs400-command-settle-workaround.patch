@@ -51,7 +51,7 @@ Assisted-by: Claude
  	bool		vqmmc_enabled;
  
  	/* timings */
-@@ -575,28 +574,12 @@
+@@ -577,28 +576,12 @@
  			data->error = -ETIMEDOUT;
  			host->manual_stop_mrq = mrq;
  		}
@@ -80,7 +80,7 @@ Assisted-by: Claude
  			mrq->cmd->resp[1] = mmc_readl(host, REG_RESP2);
  			mrq->cmd->resp[2] = mmc_readl(host, REG_RESP1);
  			mrq->cmd->resp[3] = mmc_readl(host, REG_RESP0);
-@@ -625,14 +608,13 @@
+@@ -627,14 +610,13 @@
  	mmc_writel(host, REG_RINTR, 0xffff);
  
  	host->mrq = NULL;
@@ -96,7 +96,7 @@ Assisted-by: Claude
  {
  	struct sunxi_mmc_host *host = dev_id;
  	struct mmc_request *mrq;
-@@ -696,62 +678,35 @@
+@@ -698,62 +680,35 @@
  	unsigned long iflags;
  
  	spin_lock_irqsave(&host->lock, iflags);

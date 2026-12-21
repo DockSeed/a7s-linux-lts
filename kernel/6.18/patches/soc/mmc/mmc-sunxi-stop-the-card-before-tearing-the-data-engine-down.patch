@@ -292,7 +292,7 @@ Assisted-by: Claude
  				       struct mmc_request *req)
  {
  	u32 arg, cmd_val, ri;
-@@ -711,30 +745,114 @@
+@@ -711,32 +745,116 @@
  	}
  
  	/*
@@ -341,17 +341,21 @@ Assisted-by: Claude
 +			ri, mmc_readl(host, REG_STAS),
 +			mmc_readl(host, REG_CMDR));
  		if (req->stop)
- 			req->stop->resp[0] = -ETIMEDOUT;
+ 			req->stop->error = -ETIMEDOUT;
 -	} else {
--		if (req->stop)
+-		if (req->stop) {
 -			req->stop->resp[0] = mmc_readl(host, REG_RESP0);
+-			req->stop->error = 0;
+-		}
 +		mmc_writel(host, REG_RINTR, 0xffff);
 +		return false;
++	}
++
++	if (req->stop) {
++		req->stop->resp[0] = mmc_readl(host, REG_RESP0);
++		req->stop->error = 0;
  	}
  
-+	if (req->stop)
-+		req->stop->resp[0] = mmc_readl(host, REG_RESP0);
-+
  	mmc_writel(host, REG_RINTR, 0xffff);
 +	return true;
 +}
@@ -418,7 +422,7 @@ Assisted-by: Claude
  }
  
  static u32 sunxi_mmc_error_bits(struct sunxi_mmc_host *host,
-@@ -862,12 +980,50 @@
+@@ -864,12 +982,50 @@
  	return SDXC_INTERRUPT_ERROR_BIT;
  }
  
@@ -470,7 +474,7 @@ Assisted-by: Claude
  
  	mmc_writel(host, REG_IMASK, host->sdio_imask);
  	mmc_writel(host, REG_IDIE, 0);
-@@ -907,29 +1063,14 @@
+@@ -909,29 +1065,14 @@
  			data->bytes_xfered = data->blocks * data->blksz;
  	}
  
@@ -508,7 +512,7 @@ Assisted-by: Claude
  
  	mmc_writel(host, REG_RINTR, 0xffff);
  
-@@ -1275,6 +1416,7 @@
+@@ -1277,6 +1418,7 @@
  	struct sunxi_mmc_host *host = dev_id;
  	struct mmc_request *mrq;
  	unsigned long iflags;
@@ -516,7 +520,7 @@ Assisted-by: Claude
  
  	spin_lock_irqsave(&host->lock, iflags);
  	mrq = host->manual_stop_mrq;
-@@ -1295,7 +1437,21 @@
+@@ -1297,7 +1439,21 @@
  	 * Additionally we have wait states within this function
  	 * so having it in a lock is a very bad idea.
  	 */

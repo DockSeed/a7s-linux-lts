@@ -39,7 +39,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1375,6 +1375,32 @@
+@@ -1377,6 +1377,32 @@
   * bus that cannot frame a block. That is the intended behaviour: a slower eMMC
   * is a nuisance, a silently corrupting one is not.
   */
@@ -72,7 +72,7 @@ Assisted-by: Claude
  static int sunxi_mmc_execute_hs400_tuning(struct mmc_host *mmc,
  					  struct mmc_card *card)
  {
-@@ -1411,6 +1437,8 @@
+@@ -1413,6 +1439,8 @@
  		}
  	}
  

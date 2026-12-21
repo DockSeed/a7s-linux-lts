@@ -58,7 +58,7 @@ Assisted-by: Claude
  	struct device *dev;
  	struct mmc_host	*mmc;
  	struct reset_control *reset;
-@@ -907,15 +910,23 @@ static void sunxi_mmc_hs400_enable(struct sunxi_mmc_host *host,
+@@ -909,15 +912,23 @@ static void sunxi_mmc_hs400_enable(struct sunxi_mmc_host *host,
  	rval = mmc_readl(host, REG_SD_NTSR);
  	rval &= ~(SDXC_NTSR_DAT_SAM_PH_MASK | SDXC_HS400_NEW_SAM_EN);
  	rval |= SDXC_NTSR_MODE_SEL;
@@ -85,7 +85,7 @@ Assisted-by: Claude
  	rval |= host->ds_dl & SDXC_DS_DL_SW_MASK;
  	rval |= SDXC_CAL_DL_SW_EN;
  	mmc_writel(host, REG_DS_DL_REG, rval);
-@@ -1488,12 +1499,25 @@ static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
+@@ -1490,12 +1501,25 @@ static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
@@ -111,7 +111,7 @@ Assisted-by: Claude
  	{ .compatible = "allwinner,sun4i-a10-mmc", .data = &sun4i_a10_cfg },
  	{ .compatible = "allwinner,sun5i-a13-mmc", .data = &sun5i_a13_cfg },
  	{ .compatible = "allwinner,sun7i-a20-mmc", .data = &sun7i_a20_cfg },
-@@ -1755,12 +1779,14 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1757,12 +1781,14 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	 * hardware support on this controller and is never offered.
  	 */
  	if (!host->cfg->can_hs400)

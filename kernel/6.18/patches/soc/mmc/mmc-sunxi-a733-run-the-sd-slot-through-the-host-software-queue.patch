@@ -63,7 +63,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -2903,6 +2903,13 @@
+@@ -2905,6 +2905,13 @@
  	.needs_new_timings = true,
  	.fifoth = 0x300f00f0,
  	.can_wait_busy = true,

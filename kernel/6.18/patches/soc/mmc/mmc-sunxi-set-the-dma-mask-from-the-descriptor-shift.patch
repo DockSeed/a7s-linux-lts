@@ -45,7 +45,7 @@ Assisted-by: Claude
 ---
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1770,6 +1770,33 @@
+@@ -1772,6 +1772,33 @@
  	if (ret)
  		return ret;
  

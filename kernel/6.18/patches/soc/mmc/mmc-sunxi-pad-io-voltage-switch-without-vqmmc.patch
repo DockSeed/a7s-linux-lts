@@ -64,7 +64,7 @@ Assisted-by: Claude
  	/* timings */
  	bool		use_new_timings;
  
-@@ -1180,6 +1190,8 @@
+@@ -1182,6 +1192,8 @@
  
  static int sunxi_mmc_volt_switch(struct mmc_host *mmc, struct mmc_ios *ios)
  {
@@ -73,7 +73,7 @@ Assisted-by: Claude
  	int ret;
  
  	/* vqmmc regulator is available */
-@@ -1188,6 +1200,31 @@
+@@ -1190,6 +1202,31 @@
  		return ret < 0 ? ret : 0;
  	}
  
@@ -105,7 +105,7 @@ Assisted-by: Claude
  	/* no vqmmc regulator, assume fixed regulator at 3/3.3V */
  	if (mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_330)
  		return 0;
-@@ -1739,6 +1776,41 @@
+@@ -1741,6 +1778,41 @@
  		reset_control_assert(host->reset);
  }
  
@@ -147,7 +147,7 @@ Assisted-by: Claude
  static int sunxi_mmc_resource_request(struct sunxi_mmc_host *host,
  				      struct platform_device *pdev)
  {
-@@ -1752,6 +1824,8 @@
+@@ -1754,6 +1826,8 @@
  	if (ret)
  		return ret;
  

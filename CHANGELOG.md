@@ -13,6 +13,62 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
+## [6.18.70-R1] - 2026-12-21
+
+The recipe of 6.18.67-R1 on Linux 6.18.70; the kernel configuration and the
+device tree are the same.
+`sudo a7s-kernel-update` on a board with an earlier release installs this one.
+
+### Changed
+
+- Linux 6.18.70 (longterm) as the base, up from 6.18.67, with the fixes of the
+  stable releases 6.18.68, 6.18.69 and 6.18.70
+  ([ChangeLog-6.18.68](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.68),
+  [ChangeLog-6.18.69](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69),
+  [ChangeLog-6.18.70](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70)).
+  Among them four fixes to the PowerVR driver (`pvr_hwrt.c`, `pvr_hwrt.h`,
+  `pvr_power.c`, `pvr_rogue_fwif_client.h`), which merge into the carried
+  mainline driver unchanged.
+- Six CVE fixes dropped, because stable carries the same upstream commits:
+  `mm-fix-deferred-split-queue-races-during-migration` (upstream 3bac01168982,
+  in 6.18.68 as 53f7a0590b55),
+  `bpf-use-array-map-meta-equal-for-percpu-array-inner-map-replacement`
+  (593980175389, 6.18.68 babcfa733e53),
+  `bpf-reject-non-negative-offsets-in-stack-slot-obj-get-spi` (79a9172f3ab4,
+  6.18.69 a002bcb5fe01),
+  `nvme-fix-command-effects-log-lifetime-for-multipath-heads` (72ece656abd4,
+  6.18.69 d7d2da42beea),
+  `btrfs-don-t-stash-io-uring-encoded-data-across-eagain` (51562a8cb116,
+  6.18.69 49b11d2d3289) and
+  `cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-in-is-in-v2-mode`
+  (e06b678e3b4e, 6.18.69 e822bf74a5a6). For nvme and cpuset stable placed the
+  new struct member and the new static variable elsewhere, so a three-way
+  merge of our patch would have declared them twice; both are dropped as a
+  whole.
+- `mmc-sunxi-stop-the-card-before-tearing-the-data-engine-down` regenerated:
+  6.18.69 brings upstream 14dbf08fd849 `mmc: sunxi: Report manual stop errors
+  correctly` (stable 03cad70328a0). A failed manual stop now sets
+  `req->stop->error = -ETIMEDOUT` instead of writing it into `resp[0]`, and a
+  successful one clears the provisional error. Our patch keeps its early
+  `return false` on failure and takes over both changes; only one hunk of the
+  patch differs. After the series, `drivers/mmc/host/sunxi-mmc.c` differs
+  from the 6.18.67 build by exactly these two changes.
+- 41 patches only had their hunks moved by stable, so only the line numbers of
+  155 hunk headers are updated, not the patched code: 27 of the `soc/mmc`
+  series, `arm64-dts-a733-emmc-declare-the-soldered-card`, six of
+  `soc/gpu` (`drm-imagination-*`), backports
+  `drm-imagination-carry-the-mainline-driver`,
+  `net-stmmac-move-msi-data-out-of-struct-stmmac_priv`,
+  `usb-misc-onboard_dev-add-wch-ch334-usb2.0-hub-1a86-8091` and
+  `pci-err-reset-root-ports-platform-specific`; our
+  `net-stmmac-retry-a-failed-rx-refill-from-a-timer` and
+  `usb-misc-onboard_usb_dev-add-the-aicsemi-aic8800d80`; CVE fix
+  `perf-core-fill-branch-entries-with-a-single-assignment`. The whole series
+  (280 patches) now applies at fuzz 0 without offsets.
+- `make a7s_defconfig && make savedefconfig` gives the same `config` as before,
+  apart from the header comment, which names the new version (checked natively
+  on arm64 without pahole, where only `CONFIG_DEBUG_INFO_BTF=y` drops out).
+
 ## [6.18.67-R1] - 2026-12-07
 
 The recipe of 6.18.66-R1 on Linux 6.18.67; the kernel configuration and the

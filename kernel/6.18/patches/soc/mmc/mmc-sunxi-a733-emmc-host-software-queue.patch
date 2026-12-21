@@ -206,7 +206,7 @@ Assisted-by: Claude
  static int sunxi_mmc_reset_host(struct sunxi_mmc_host *host)
  {
  	unsigned long expire = jiffies + msecs_to_jiffies(250);
-@@ -895,7 +933,9 @@
+@@ -897,7 +935,9 @@
  	unsigned long delay = 0;
  
  	if (mrq->data)
@@ -217,7 +217,7 @@ Assisted-by: Claude
  	else if (mrq->cmd->busy_timeout)
  		timeout_ms = mrq->cmd->busy_timeout;
  
-@@ -940,7 +980,11 @@
+@@ -942,7 +982,11 @@
  			mrq->cmd->opcode, rint);
  
  	if (still_busy) {
@@ -230,7 +230,7 @@ Assisted-by: Claude
  			dev_warn(mmc_dev(host->mmc),
  				 "write: card still busy after %lld us, left to the core's status poll\n",
  				 us);
-@@ -959,6 +1003,8 @@
+@@ -961,6 +1005,8 @@
  
  	if (still_busy && !mrq->data)
  		mrq->cmd->error = -ETIMEDOUT;
@@ -239,7 +239,7 @@ Assisted-by: Claude
  
  	return mrq;
  }
-@@ -973,7 +1019,7 @@
+@@ -975,7 +1021,7 @@
  	if (ret == IRQ_WAKE_THREAD)
  		sunxi_mmc_handle_manual_stop(host->irq, host);
  	else
@@ -248,7 +248,7 @@ Assisted-by: Claude
  }
  
  /*
-@@ -1054,7 +1100,7 @@
+@@ -1056,7 +1102,7 @@
  	mrq = sunxi_mmc_end_busy_wait(host, busy, "DAT0 poll");
  	spin_unlock_irqrestore(&host->lock, iflags);
  
@@ -257,7 +257,7 @@ Assisted-by: Claude
  }
  
  /*
-@@ -1171,10 +1217,10 @@
+@@ -1173,10 +1219,10 @@
  	spin_unlock(&host->lock);
  
  	if (finalize && ret == IRQ_HANDLED)
@@ -270,7 +270,7 @@ Assisted-by: Claude
  
  	if (sdio_int)
  		mmc_signal_sdio_irq(host->mmc);
-@@ -1213,7 +1259,7 @@
+@@ -1215,7 +1261,7 @@
  	host->manual_stop_mrq = NULL;
  	spin_unlock_irqrestore(&host->lock, iflags);
  
@@ -279,7 +279,7 @@ Assisted-by: Claude
  
  	return IRQ_HANDLED;
  }
-@@ -1818,7 +1864,7 @@
+@@ -1820,7 +1866,7 @@
  	/* Check for set_ios errors (should never happen) */
  	if (host->ferror) {
  		mrq->cmd->error = host->ferror;
@@ -288,7 +288,7 @@ Assisted-by: Claude
  		return;
  	}
  
-@@ -1828,7 +1874,7 @@
+@@ -1830,7 +1876,7 @@
  			dev_err(mmc_dev(mmc), "map DMA failed\n");
  			cmd->error = ret;
  			data->error = ret;
@@ -297,7 +297,7 @@ Assisted-by: Claude
  			return;
  		}
  	}
-@@ -1890,7 +1936,7 @@
+@@ -1892,7 +1938,7 @@
  
  		dev_err(mmc_dev(mmc), "request already pending\n");
  		mrq->cmd->error = -EBUSY;
@@ -306,7 +306,7 @@ Assisted-by: Claude
  		return;
  	}
  
-@@ -2196,6 +2242,7 @@
+@@ -2198,6 +2244,7 @@
  	.can_hs400 = true,
  	.can_auto_cmd23 = true,
  	.can_wait_busy = true,
@@ -314,7 +314,7 @@ Assisted-by: Claude
  	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240
  	 * and RX_TL = 15, and 11.3.6.2 writes 0x300F00F0 verbatim.
  	 * Vendor silicon on the 8 GiB board reads exactly this while writing this eMMC
-@@ -2542,6 +2589,25 @@
+@@ -2544,6 +2591,25 @@
  		mmc->max_busy_timeout = SDXC_MAX_BUSY_TIMEOUT_MS;
  	}
  
@@ -340,7 +340,7 @@ Assisted-by: Claude
  	ret = mmc_of_parse(mmc);
  	if (ret)
  		goto error_free_dma;
-@@ -2630,6 +2696,17 @@
+@@ -2632,6 +2698,17 @@
  	sunxi_mmc_set_clk(host, &mmc->ios);
  	enable_irq(host->irq);
  
@@ -358,7 +358,7 @@ Assisted-by: Claude
  	return 0;
  }
  
-@@ -2638,6 +2715,9 @@
+@@ -2640,6 +2717,9 @@
  	struct mmc_host	*mmc = dev_get_drvdata(dev);
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  

@@ -1808,7 +1808,7 @@ index a799445..eb4b6ec 100644
  #include <linux/cleanup.h>
  #include <linux/clk.h>
  #include <linux/interrupt.h>
-@@ -91,9 +92,9 @@ pvr_power_request_pwr_off(struct pvr_device *pvr_dev)
+@@ -92,9 +93,9 @@ pvr_power_request_pwr_off(struct pvr_device *pvr_dev)
  static int
  pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspend)
  {
@@ -1820,7 +1820,7 @@ index a799445..eb4b6ec 100644
  		cancel_delayed_work_sync(&pvr_dev->watchdog.work);
  
  		err = pvr_power_request_idle(pvr_dev);
-@@ -106,33 +107,46 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspe
+@@ -107,33 +108,46 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspe
  	}
  
  	if (rpm_suspend) {
@@ -1873,7 +1873,7 @@ index a799445..eb4b6ec 100644
  }
  
  bool
-@@ -202,7 +216,7 @@ pvr_watchdog_worker(struct work_struct *work)
+@@ -203,7 +217,7 @@ pvr_watchdog_worker(struct work_struct *work)
  	if (pm_runtime_get_if_in_use(from_pvr_device(pvr_dev)->dev) <= 0)
  		goto out_requeue;
  
@@ -1882,7 +1882,7 @@ index a799445..eb4b6ec 100644
  		goto out_pm_runtime_put;
  
  	stalled = pvr_watchdog_kccb_stalled(pvr_dev);
-@@ -338,12 +352,12 @@ static int pvr_power_init_pwrseq(struct pvr_device *pvr_dev)
+@@ -339,12 +353,12 @@ static int pvr_power_init_pwrseq(struct pvr_device *pvr_dev)
  
  static int pvr_power_on_sequence_pwrseq(struct pvr_device *pvr_dev)
  {
@@ -1897,7 +1897,7 @@ index a799445..eb4b6ec 100644
  }
  
  const struct pvr_power_sequence_ops pvr_power_sequence_ops_pwrseq = {
-@@ -364,7 +378,7 @@ pvr_power_device_suspend(struct device *dev)
+@@ -365,7 +379,7 @@ pvr_power_device_suspend(struct device *dev)
  	if (!drm_dev_enter(drm_dev, &idx))
  		return -EIO;
  
@@ -1906,7 +1906,7 @@ index a799445..eb4b6ec 100644
  		err = pvr_power_fw_disable(pvr_dev, false, true);
  		if (err)
  			goto err_drm_dev_exit;
-@@ -394,8 +408,8 @@ pvr_power_device_resume(struct device *dev)
+@@ -395,8 +409,8 @@ pvr_power_device_resume(struct device *dev)
  	if (err)
  		goto err_drm_dev_exit;
  
@@ -1917,7 +1917,7 @@ index a799445..eb4b6ec 100644
  		if (err)
  			goto err_power_off;
  	}
-@@ -534,7 +548,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
+@@ -535,7 +549,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
  		err = pvr_power_fw_disable(pvr_dev, hard_reset, false);
  		if (!err) {
  			if (hard_reset) {
@@ -1926,7 +1926,7 @@ index a799445..eb4b6ec 100644
  				WARN_ON(pvr_power_device_suspend(from_pvr_device(pvr_dev)->dev));
  
  				err = pvr_fw_hard_reset(pvr_dev);
-@@ -542,7 +556,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
+@@ -543,7 +557,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
  					goto err_device_lost;
  
  				err = pvr_power_device_resume(from_pvr_device(pvr_dev)->dev);
@@ -1935,7 +1935,7 @@ index a799445..eb4b6ec 100644
  				if (err)
  					goto err_device_lost;
  			} else {
-@@ -554,7 +568,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
+@@ -555,7 +569,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
  
  			pvr_fw_irq_clear(pvr_dev);
  
@@ -1944,7 +1944,7 @@ index a799445..eb4b6ec 100644
  		}
  
  		if (err && hard_reset)
-@@ -606,65 +620,61 @@ pvr_watchdog_fini(struct pvr_device *pvr_dev)
+@@ -607,65 +621,61 @@ pvr_watchdog_fini(struct pvr_device *pvr_dev)
  
  int pvr_power_domains_init(struct pvr_device *pvr_dev)
  {
@@ -2050,7 +2050,7 @@ index a799445..eb4b6ec 100644
  				       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
  		if (!link) {
  			err = -ENODEV;
-@@ -674,43 +684,43 @@ int pvr_power_domains_init(struct pvr_device *pvr_dev)
+@@ -675,43 +685,43 @@ int pvr_power_domains_init(struct pvr_device *pvr_dev)
  		domain_links[i] = link;
  	}
  

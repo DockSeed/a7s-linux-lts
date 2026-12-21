@@ -56,7 +56,7 @@ Assisted-by: Claude
 
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -242,8 +242,16 @@
+@@ -243,8 +243,16 @@
  	if (pvr_dev->lost)
  		return;
  
