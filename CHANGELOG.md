@@ -13,6 +13,28 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
+## [6.18.70-R2] - 2026-12-23
+
+The recipe of 6.18.70-R1 with two fixes for errors on the SD card and eMMC; the
+kernel configuration and the device tree are the same.
+`sudo a7s-kernel-update` on a board with an earlier release installs this one.
+
+### Fixed
+
+- SD card and eMMC: the driver now reads the card's response to the stop command that the
+  controller sends by itself after a multi-block transfer. Before, an error
+  the card reported there went unnoticed. A read is then repeated; after a
+  write the kernel asks the card how much was written. Checked on the SD card
+  with an error bit set by a test patch, not with a failing card and not on eMMC.
+- One failed transfer no longer leaves later ones at one block at a time until
+  the next boot (mainline commit dac0fab3a9dd, by Jonathan Schmid).
+
+### Known limits
+
+- With the software queue, which this kernel uses for the SD card and eMMC, the
+  kernel does not ask the card for its status after a write. An error the card
+  finds only after its response to the stop command is not tied to that write.
+
 ## [6.18.70-R1] - 2026-12-21
 
 The recipe of 6.18.67-R1 on Linux 6.18.70; the kernel configuration and the

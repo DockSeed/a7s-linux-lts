@@ -3,7 +3,7 @@
 `kernel/6.18/` is the kernel input of this recipe (the AIC8800 driver is in
 `out-of-tree/aic8800/`):
 
-- `series`: 280 patch paths, applied in this order to the pristine
+- `series`: 282 patch paths, applied in this order to the pristine
   `linux-6.18.70.tar.xz` from cdn.kernel.org (sha256 in `scripts/lib/kernel.sh`).
 - `patches/`: `backport/` (other people's patches, to drop once 6.18.y has
   them), `cve/` (fixes for CVEs that 6.18.y does not carry yet, see
@@ -299,7 +299,7 @@ one of these on makes its CVEs apply again. The state of the last audit,
 ## Checked
 
 Every build checks, against the pristine tree in the builder container, that
-all patches apply at fuzz 0 without offsets (280 for 6.18.70). That
+all patches apply at fuzz 0 without offsets (282 for 6.18.70). That
 `make a7s_defconfig && make savedefconfig` reproduces `config` (apart from its
 header comment) was checked by hand for 6.18.70 (CHANGELOG.md, [6.18.70-R1]).
 

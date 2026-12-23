@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: DockSeed <dockseed@proton.me>
+Date: Wed, 23 Dec 2026 12:48:16 +0100
+Subject: [PATCH] mmc: sunxi: Read the response of the automatic CMD12 on the
+ A733
+
+When a transfer ends with the CMD12 the controller sends by itself, the
+card's response to it is in SMHC_RESP1 (UM 11.3.8.7). The driver reads
+only SMHC_RESP0 for the request, so stop->resp[0] stays zero and the
+block layer does not see an error the card reports there. The card clears such a status bit
+once it has sent it, so a later command does not report it either.
+
+Read SMHC_RESP1 into stop->resp[0] after a request that used the
+automatic stop, and only then: the register keeps its old value after a
+command without one.
+
+A read of the last blocks of the card can set OUT_OF_RANGE in that
+response. The block layer already ignores it for open-ended transfers.
+
+The configuration flag keeps the other controllers as they are: their
+SMHC_RESP1 has not been checked here.
+
+This was checked on the SD card controller; for the eMMC controller it
+rests on the manual.
+
+Not covered: with the host software queue no CMD13 follows a write. An
+error the card finds after this response is not tied to the request, and
+neither is one in a single block write, which has no CMD12.
+---
+ drivers/mmc/host/sunxi-mmc.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
+index ad0f54c23b50..0080089222fd 100644
+--- a/drivers/mmc/host/sunxi-mmc.c
++++ b/drivers/mmc/host/sunxi-mmc.c
+@@ -434,6 +434,12 @@ struct sunxi_mmc_cfg {
+ 	/* controller has SMHC_A23A + SMHC_ECMD, i.e. hardware auto-CMD23 */
+ 	bool can_auto_cmd23;
+ 
++	/*
++	 * SMHC_RESP1 holds the response of the auto-CMD12. It keeps its old
++	 * value after a command without one.
++	 */
++	bool can_read_stop_resp;
++
+ 	/* SMHC_FIFOTH value; 0 selects SDXC_FIFOTH_DEFAULT */
+ 	u32 fifoth;
+ 
+@@ -1158,6 +1164,8 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
+ 		 */
+ 		if (host->cfg->can_auto_cmd23 && mrq->sbc)
+ 			mrq->sbc->resp[0] = mmc_readl(host, REG_ERESP);
++		else if (data && data->stop && host->cfg->can_read_stop_resp)
++			data->stop->resp[0] = mmc_readl(host, REG_RESP1);
+ 
+ 		if (data)
+ 			data->bytes_xfered = data->blocks * data->blksz;
+@@ -3086,6 +3094,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_mmc_cfg = {
+ 	.needs_new_timings = true,
+ 	.fifoth = 0x300f00f0,
+ 	.can_wait_busy = true,
++	.can_read_stop_resp = true,
+ 	/*
+ 	 * The SD slot runs the host software queue too: the next request starts
+ 	 * from the completion of the one before instead of after a wake-up of
+@@ -3105,6 +3114,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_emmc_cfg = {
+ 	.can_hs400 = true,
+ 	.can_auto_cmd23 = true,
+ 	.can_wait_busy = true,
++	.can_read_stop_resp = true,
+ 	.can_hsq = true,
+ 	.emmc_only = true,
+ 	/* UM 11.3.8.17 recommends BSIZE_OF_TRANS = 3 (MSize 16), TX_TL = 240

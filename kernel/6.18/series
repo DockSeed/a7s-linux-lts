@@ -278,3 +278,5 @@ soc/dts/arm64-dts-a733-gpu-opp-ladder-on-the-gpu0-clk-mux.patch
 soc/gpu/dt-bindings-gpu-img-powervr-rogue-speed-bin-nvmem-cell.patch
 soc/gpu/drm-imagination-pick-the-opps-of-the-die-s-speed-bin.patch
 soc/dts/arm64-dts-a733-gpu-voltage-by-speed-bin.patch
+backport/mmc-core-clear-mqrq_xfer_single_block-for-new-requests.patch
+soc/mmc/mmc-sunxi-a733-read-the-response-of-the-auto-cmd12.patch
