@@ -135,6 +135,18 @@ come from, how to change the series and what is not carried.
 [out-of-tree/aic8800/README.md](out-of-tree/aic8800/README.md) describes the
 driver and its patches. The driver's firmware is not part of this recipe.
 
+## CPU clock
+
+The CPU clock does not drop to its lowest steps, also when idle. Several steps
+share the lowest voltage, and at the same voltage a lower clock needs about
+the same energy for the same work. The kernel therefore skips most of these
+steps (`schedutil`, the default, and `ondemand` do this). The lowest step it
+still uses depends on the chip and on the core type, for example 1404 MHz.
+Idle cores use CPU idle states instead. To limit the clock until the next
+reboot, write (as root) a lower value in kHz to `scaling_max_freq` in
+`/sys/devices/system/cpu/cpufreq/policy*/`; below that step the governors use
+the lower steps too.
+
 ## Who wrote this
 
 One human and AI coding agents (Claude). The code was written by the agents:
