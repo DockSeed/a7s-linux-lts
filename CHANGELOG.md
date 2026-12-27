@@ -13,7 +13,11 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
-## [Unreleased]
+## [6.18.71-R1] - 2026-12-27
+
+The recipe of 6.18.70-R2 on Linux 6.18.71; the kernel configuration and the
+device tree are the same.
+`sudo a7s-kernel-update` on a board with an earlier release installs this one.
 
 ### Added
 
@@ -21,6 +25,23 @@ may be short).
   after listing them and asking. The running kernel and the ones for the normal
   start and for safe mode stay. An update still removes nothing; it now says when
   there are old kernels. `scripts/test-kernel-update.sh` tests it without a board.
+
+### Changed
+
+- Linux 6.18.71 (longterm) as the base, up from 6.18.70, with the fixes of
+  [6.18.71](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.71).
+- `pmdomain-sunxi-pck600-set-pd-pck` dropped: stable carries the same fix
+  (upstream 1f72ce5236be, 6.18.71 d2ba8fb1c283).
+- `pmdomain-sunxi-pck600-add-a733-support` and
+  `pmdomain-sunxi-pck600-read-the-boot-state` regenerated: 6.18.71 brings
+  upstream b462a227d854 (stable cc48e3077726), which keeps the name and the flags
+  of each power domain in one table. The A733 domains are now listed that way,
+  without flags of their own. What the driver does on the A733 is the same.
+- The other 279 patches are unchanged. The whole series (281 patches) applies
+  at fuzz 0 without offsets.
+- `make a7s_defconfig && make savedefconfig` gives the same `config` as before,
+  apart from the header comment, which names the new version (checked natively
+  on arm64 without pahole, where only `CONFIG_DEBUG_INFO_BTF=y` drops out).
 
 ## [6.18.70-R2] - 2026-12-23
 

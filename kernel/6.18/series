@@ -21,7 +21,6 @@ soc/dts/watchdog-sunxi-a733-add-wdt0.patch
 soc/clk/clk-sunxi-ng-a733-feed-pll-ref-from-the-dcxo.patch
 soc/pinctrl/pinctrl-sunxi-parse-the-generic-power-source-property.patch
 soc/power/pmdomain-sunxi-pck600-read-the-boot-state.patch
-soc/power/pmdomain-sunxi-pck600-set-pd-pck.patch
 soc/misc/arm64-lib-clear_user-branch-to-the-loop-body.patch
 soc/iommu/iommu-sun60i-add-the-allwinner-a733-iommu-driver.patch
 soc/iommu/iommu-sun60i-program-the-block-again-on-resume.patch
