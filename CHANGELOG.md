@@ -13,6 +13,15 @@ each new kernel version. Pushing such a tag builds it; the text of the draft
 release on GitHub is the section below with the same version (for a test tag it
 may be short).
 
+## [Unreleased]
+
+### Added
+
+- `sudo a7s-kernel-update --clean` removes the kernels that are no longer needed,
+  after listing them and asking. The running kernel and the ones for the normal
+  start and for safe mode stay. An update still removes nothing; it now says when
+  there are old kernels. `scripts/test-kernel-update.sh` tests it without a board.
+
 ## [6.18.70-R2] - 2026-12-23
 
 The recipe of 6.18.70-R1 with two fixes for errors on the SD card and eMMC; the

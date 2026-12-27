@@ -83,12 +83,21 @@ serial console work). To go back to it:
 3. To remove the failed kernel: `sudo apt remove linux-image-<failed release>
    linux-headers-<failed release>` (`dpkg -l 'linux-image-*'` lists the names).
    Neither boot entry names it any more, so this is allowed. An older kernel that
-   was fine can be removed once two newer ones have been installed and started.
+   was fine can be removed once two newer ones have been installed and started
+   (below).
 
 If the new kernel starts but you want the old one back, run
 `sudo dpkg-reconfigure linux-image-<old release>` and `sudo reboot`. The old
 kernel becomes the one that starts, and the kernel that runs now becomes the
 safe-mode kernel.
+
+An update removes no kernel. `sudo a7s-kernel-update --clean` lists the kernels
+of this recipe that are no longer needed, with their headers, and asks before it
+removes them. The running kernel and the ones for the normal start and for safe
+mode always stay. Without `y` as the answer nothing is removed, and in safe mode
+or when a boot file does not say which kernel it starts, the command stops.
+Downloads that a failed installation left behind more than a day ago are on the
+list too.
 
 The same without `a7s-kernel-update`, for a first install or a board without
 the command:

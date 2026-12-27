@@ -9,6 +9,7 @@
 #                                       and pre-releases out of "latest")
 #   sudo a7s-kernel-update v6.18.70-R1  this release
 #   sudo a7s-kernel-update v6.18.70-T1  a published test build (pre-release)
+#   sudo a7s-kernel-update --clean      remove the kernels no longer needed
 #
 # It downloads SHA256SUMS of the release, takes the names of the packages
 # (linux-image, linux-headers, a7s-kernel-hook, a7s-aic8800-dkms) from it, downloads them to a new
@@ -26,12 +27,21 @@
 # once, when called: no timer, no service. The sha256 check covers the download,
 # not who made the release.
 #
+# --clean lists the linux-image and linux-headers packages of a7s-linux-lts that
+# are neither running nor named in extlinux.conf (normal start) or
+# extlinux-fallback.conf (safe mode), asks, and purges them with apt-get. It
+# stops when one of the files does not say which kernel it starts, in safe mode,
+# and when apt-get would remove anything else. Downloads that a failed
+# installation left behind more than a day ago are on the list as well. An update removes no
+# kernel; it only says that there are old ones.
+#
 # A7S_ROOT_DIR names a tree to work on instead of / (for tests).
 set -eu
 
 ROOT="${A7S_ROOT_DIR:-}"
 CACHE="${ROOT}/var/cache/a7s-kernel-update"
 EXTLINUX="${ROOT}/boot/extlinux/extlinux.conf"
+FALLBACK="${ROOT}/boot/extlinux/extlinux-fallback.conf"
 CMDLINE="${ROOT}/proc/cmdline"
 RELEASES_URL="https://github.com/DockSeed/a7s-linux-lts/releases"
 # curl: https only, also after redirects; no overall time limit (a package is
@@ -49,6 +59,7 @@ a7s-kernel-update -- install the newest kernel release of a7s-linux-lts
   sudo a7s-kernel-update              the latest release
   sudo a7s-kernel-update v6.18.70-R1  this release
   sudo a7s-kernel-update v6.18.70-T1  a test build (a published pre-release)
+  sudo a7s-kernel-update --clean      remove the kernels no longer needed
 
 1. It downloads the packages of the release and checks their sha256.
 2. It installs them; a7s-kernel-hook makes the new kernel the next boot.
@@ -59,13 +70,16 @@ a7s-kernel-update -- install the newest kernel release of a7s-linux-lts
    tries (no desktop, no WLAN; Ethernet, SSH and the console work). There run:
    sudo dpkg-reconfigure linux-image-$(uname -r)
    and sudo reboot.
+6. Old kernels stay installed. --clean lists them and asks before it removes
+   them; the running kernel and the ones for the normal start and for safe mode
+   always stay.
 USAGE
 }
 
-# The kernel the default entry of extlinux.conf starts.
-default_kernel() {
+# The kernel the default entry of a file (extlinux.conf if none is named) starts.
+default_kernel() {  # [<file>]
 	awk '$1 == "default" { d = $2 } $1 == "label" { in_default = ($2 == d) }
-		in_default && $1 == "kernel" { print $2; exit }' "${EXTLINUX}" 2>/dev/null
+		in_default && $1 == "kernel" { print $2; exit }' "${1:-${EXTLINUX}}" 2>/dev/null
 }
 
 fetch() {  # <url> <file>
@@ -85,9 +99,85 @@ installed_version() {  # <package>
 	dpkg-query -W -f '${Version}' "$1" 2>/dev/null || true
 }
 
+in_safe_mode() {
+	tr -s ' \t\n' '\n' < "${CMDLINE}" 2>/dev/null | grep -Eq '^a7s\.fallback(=|$)'
+}
+
+# The releases that must stay: the running one, and every one that a kernel or
+# fdt line of the two boot files names.
+kept_releases() {
+	uname -r
+	awk '$1 == "kernel" || $1 == "fdt" {
+		n = split($2, part, "/")
+		for (i = 1; i <= n; i++) if (sub(/^(vmlinuz|linux-image)-/, "", part[i])) print part[i]
+	}' "${EXTLINUX}" "${FALLBACK}"
+}
+
+# The installed kernel packages of this recipe whose release need not stay.
+old_packages() {
+	kept="$(kept_releases)" || return 1
+	# shellcheck disable=SC2016
+	dpkg-query -W -f '${db:Status-Status} ${Package}\n' 'linux-image-*' 'linux-headers-*' 2>/dev/null \
+		| awk -v kept="${kept}" '
+			BEGIN { n = split(kept, k, "\n"); for (i = 1; i <= n; i++) keep[k[i]] = 1 }
+			$1 != "installed" || $2 !~ /^linux-(image|headers)-[0-9]+\.[0-9]+\.[0-9]+-[rt][0-9]+$/ { next }
+			{ release = $2; sub(/^linux-(image|headers)-/, "", release) }
+			!(release in keep) { print $2 }' | LC_ALL=C sort
+}
+
+# Downloads a failed installation left behind, more than a day old: a run that is
+# still going on keeps its own.
+old_downloads() {
+	[ ! -d "${CACHE}" ] || find "${CACHE}" -mindepth 1 -maxdepth 1 -type d -name '.download.*' -mtime +0 | LC_ALL=C sort
+}
+
+# After an update: say that there are old kernels, remove nothing.
+mention_old() {
+	[ -z "$(old_packages 2>/dev/null)" ] \
+		|| say "older kernels are still installed; to remove them once the new one has started well: sudo a7s-kernel-update --clean"
+}
+
+clean() {
+	! in_safe_mode || die "the board is in safe mode; nothing was removed. First make it start normally again: sudo a7s-kernel-update --help, step 5"
+	for f in "${EXTLINUX}" "${FALLBACK}"; do
+		[ -n "$(default_kernel "${f}")" ] || die "cannot read from ${f} which kernel it starts; nothing was removed"
+	done
+	packages="$(old_packages)" || die "cannot list the installed kernels; nothing was removed"
+	downloads="$(old_downloads)"
+	if [ -z "${packages}${downloads}" ]; then
+		say "there is nothing to remove."
+		return 0
+	fi
+	if [ -n "${packages}" ]; then
+		# shellcheck disable=SC2086
+		set -- -o "DPkg::Lock::Timeout=${APT_LOCK_WAIT}" -o APT::Get::AutomaticRemove=false purge ${packages}
+		plan="$(apt-get -s "$@")" || die "apt-get cannot remove the old kernels; nothing was removed"
+		# Exactly the listed packages, and nothing installed in their place.
+		planned="$(printf '%s\n' "${plan}" | awk '$1 == "Purg" || $1 == "Remv" || $1 == "Inst" { print $2 }' | LC_ALL=C sort -u)"
+		[ "${planned}" = "${packages}" ] || die "apt-get would change other packages than the old kernels; nothing was removed. Look at: apt-get -s purge $(printf '%s' "${packages}" | tr '\n' ' ')"
+	fi
+
+	say "no longer needed:"
+	printf '%s\n' "${packages}" "${downloads}" | sed '/^$/d; s/^/  /'
+	say "these kernels stay: $(kept_releases | LC_ALL=C sort -u | tr '\n' ' ')"
+	printf 'Remove them? [y/N] '
+	answer=""
+	read -r answer || printf '\n'
+	case "${answer}" in
+		y|Y|yes) ;;
+		*) say "nothing was removed."; return 0 ;;
+	esac
+	if [ -n "${packages}" ]; then
+		apt-get -y "$@" || die "apt-get stopped with an error; look at its messages above and at: dpkg -l 'linux-image-*'"
+	fi
+	[ -z "${downloads}" ] || printf '%s\n' "${downloads}" | xargs -r rm -rf --
+	say "removed."
+}
+
 case "${1:-}" in -h|--help) usage; exit 0 ;; esac
 [ "$(id -u)" = 0 ] || die "run it as root: sudo a7s-kernel-update"
-[ "$#" -le 1 ] || die "usage: sudo a7s-kernel-update [v<kernel version>-R<n>]"
+[ "$#" -le 1 ] || die "usage: sudo a7s-kernel-update [v<kernel version>-R<n> | --clean]"
+if [ "${1:-}" = --clean ]; then clean; exit 0; fi
 tag="${1:-}"
 if [ -z "${tag}" ]; then
 	base="${RELEASES_URL}/latest/download"
@@ -100,7 +190,7 @@ case "${tag}" in *-T*) say "${tag} is a test build, not a release." ;; esac
 
 # In safe mode a new kernel would not be started: the hooks only let the kernel
 # that started safe mode become the default again.
-if tr -s ' \t\n' '\n' < "${CMDLINE}" 2>/dev/null | grep -Eq '^a7s\.fallback(=|$)'; then
+if in_safe_mode; then
 	if [ -n "$(installed_version "linux-image-$(uname -r)")" ]; then
 		die "the board is in safe mode, so a new kernel would not start. To leave it, run: sudo dpkg-reconfigure linux-image-$(uname -r)   and then: sudo reboot"
 	fi
@@ -132,6 +222,7 @@ driver_current=1
 image_installed="$(installed_version "linux-image-${rel}")"
 if [ -n "${image_installed}" ] && [ "$(default_kernel)" = "/boot/vmlinuz-${rel}" ] && [ "${driver_current}" = 1 ]; then
 	say "already up to date: kernel ${rel} is installed and starts at the next boot."
+	mention_old
 	exit 0
 fi
 
@@ -180,6 +271,7 @@ fi
 
 if [ "$(default_kernel)" = "/boot/vmlinuz-${rel}" ]; then
 	say "kernel ${rel} starts at the next boot. Next: sudo reboot"
+	mention_old
 else
 	die "kernel ${rel} is installed but will NOT start at the next boot; the messages of a7s-kernel-hook above say why and what to do"
 fi
